@@ -470,10 +470,71 @@
       margin-top: 4px;
     }
 
+    /* Avatar Picker Grid (Settings -> Profile) */
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-item {
+      background: #071224;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .avatar-item:hover {
+      border-color: var(--cyan);
+      background: #0d213f;
+    }
+
+    .avatar-item.selected {
+      border: 2px solid var(--gold);
+      background: var(--gold-soft);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+    }
+
+    .avatar-item svg {
+      width: 44px;
+      height: 44px;
+      display: block;
+      margin: 0 auto 4px;
+    }
+
+    .avatar-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .profile-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #071224;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .profile-avatar-preview svg {
+      width: 54px;
+      height: 54px;
+      display: block;
+    }
+
     @media (max-width: 640px) {
       .grid-2 { grid-template-columns: 1fr; }
       .scene-grid { grid-template-columns: 1fr; }
       .nav-item { font-size: 0.7rem; }
+      .avatar-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     /* Badges & Pills */
@@ -689,18 +750,6 @@
       opacity: 0.02;
     }
 
-    pre.json-dump {
-      background: #03070e;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 0.74rem;
-      color: #7dd3fc;
-      overflow-x: auto;
-      max-height: 260px;
-      margin-top: 10px;
-    }
-
     .hidden { display: none !important; }
   </style>
 </head>
@@ -859,14 +908,17 @@
     <section id="appSection" class="hidden">
       <!-- User Greeting & Notification Strip -->
       <div class="notif-strip">
-        <div>
-          <strong id="welcomeUser" style="color:var(--gold)"></strong>
-          <div id="latestNotifText" style="color:var(--text); margin-top:2px;">Welcome to Samata — track every rupee with fairness.</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div id="headerUserAvatar" style="width:34px; height:34px; flex-shrink:0;"></div>
+          <div>
+            <strong id="welcomeUser" style="color:var(--gold)"></strong>
+            <div id="latestNotifText" style="color:var(--text); margin-top:2px;">Welcome to Samata — track every rupee with fairness.</div>
+          </div>
         </div>
         <span class="badge badge-cyan" id="groupCountBadge">0 / 15 Groups</span>
       </div>
 
-      <!-- 5 MENU OPTIONS -->
+      <!-- 5 MENU OPTIONS (Dashboard, Group, P-Ex, Pie Chart, Settings) -->
       <nav class="nav-bar">
         <button class="nav-item active" id="nav-dashboard" onclick="switchMenu('dashboard')">
           <span>🏛️</span>
@@ -884,9 +936,9 @@
           <span>📊</span>
           <span data-i18n="menuChart">Pie Chart</span>
         </button>
-        <button class="nav-item" onclick="openLogoutModal()">
-          <span>🚪</span>
-          <span data-i18n="menuLogout">Log Out</span>
+        <button class="nav-item" id="nav-settings" onclick="switchMenu('settings')">
+          <span>⚙️</span>
+          <span data-i18n="menuSettings">Settings</span>
         </button>
       </nav>
 
@@ -1012,14 +1064,10 @@
                 </div>
               </div>
 
-              <!-- CREATOR-ONLY THREE DOTS MENU -->
-              <div class="dots-wrapper hidden" id="creatorDotsWrapper">
-                <button class="dots-btn" onclick="toggleCreatorMenu()" title="Group Creator Settings">⋮</button>
-                <div class="dots-dropdown hidden" id="creatorDropdown">
-                  <button onclick="openRatioModal()">⚖️ Change Percent / p/q Ratio</button>
-                  <button onclick="toggleGroupNotifications()" id="notifToggleBtn">🔕 Notification Off</button>
-                  <button onclick="deleteActiveGroup()" style="color:var(--rose);">🗑️ Delete the Group</button>
-                </div>
+              <!-- THREE DOTS MENU FOR BOTH CREATOR (3 OPTIONS) & MEMBERS (2 OPTIONS) -->
+              <div class="dots-wrapper" id="groupDotsWrapper">
+                <button class="dots-btn" onclick="toggleGroupDotsMenu()" title="Group Options">⋮</button>
+                <div class="dots-dropdown hidden" id="groupDotsDropdown"></div>
               </div>
             </div>
 
@@ -1312,6 +1360,70 @@
           </ul>
         </div>
       </div>
+
+      <!-- 5. SETTINGS VIEW (1. Profile Avatars, 2. Modify Password, 3. Share Your Friends, 4. Logout) -->
+      <div id="view-settings" class="hidden">
+        <!-- 1st: PROFILE & 10 AVATARS (5 Flowers + 5 Bigger Holy Rivers) -->
+        <div class="card">
+          <div class="card-title"><span>1. Profile — Choose Your Avatar</span></div>
+          <div class="profile-banner">
+            <div class="profile-avatar-preview" id="profileSelectedAvatarSvg"></div>
+            <div>
+              <div style="font-weight:800; font-size:1rem; color:var(--gold);" id="profileUserName"></div>
+              <div style="font-size:0.8rem; color:var(--cyan);" id="profileUserId"></div>
+              <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">
+                Selected Avatar: <strong id="profileAvatarLabel" style="color:var(--emerald);">Lotus</strong>
+              </div>
+            </div>
+          </div>
+
+          <label style="color:var(--gold); margin-top:6px;">🌸 5 Sacred Flowers</label>
+          <div class="avatar-grid" id="flowerAvatarGrid"></div>
+
+          <label style="color:var(--cyan); margin-top:10px;">🌊 5 Bigger Holy Rivers</label>
+          <div class="avatar-grid" id="riverAvatarGrid"></div>
+        </div>
+
+        <!-- 2nd: MODIFY PASSWORD -->
+        <div class="card">
+          <div class="card-title"><span>2. Modify Password</span></div>
+          <form onsubmit="handleModifyPassword(event)">
+            <div class="form-group">
+              <label>User ID</label>
+              <input type="text" id="modPassUserId" placeholder="Enter your User ID" required />
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Old Password</label>
+                <input type="password" id="modOldPassword" minlength="6" maxlength="6" placeholder="Enter current 6-char password" required />
+              </div>
+              <div class="form-group">
+                <label>New Password (6 Characters)</label>
+                <input type="password" id="modNewPassword" minlength="6" maxlength="6" pattern="[A-Za-z0-9]{6}" placeholder="New 6-char letters/numbers" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-gold btn-block">Update Password</button>
+          </form>
+        </div>
+
+        <!-- 3rd: SHARE YOUR FRIENDS -->
+        <div class="card">
+          <div class="card-title"><span>3. Share Your Friends</span></div>
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
+            Invite your friends and travel companions to split group and personal expenses effortlessly on Samata.
+          </p>
+          <button type="button" class="btn btn-block" onclick="handleShareApp()">📤 Share Samata Website with Friends</button>
+        </div>
+
+        <!-- 4th: LOGOUT -->
+        <div class="card">
+          <div class="card-title"><span>4. Logout</span></div>
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
+            Sign out safely from your Samata account on this device.
+          </p>
+          <button type="button" class="btn btn-danger btn-block" onclick="openLogoutModal()">🚪 Logout</button>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -1370,11 +1482,11 @@
     </div>
   </div>
 
-  <!-- MODAL FOR DATA PORTAL (Password: SitaRam2026) -->
+  <!-- MODAL FOR DATA PORTAL (Password: SitaRam2026 — Shows ONLY Signed-Up Users' Name & User ID) -->
   <div id="portalModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="card-title">
-        <span>🗄️ Samata Master Data Portal</span>
+        <span>🗄️ Samata Registered Users Portal</span>
         <button class="btn btn-outline btn-sm" onclick="closeDataPortal()">✕</button>
       </div>
       <div id="portalAuthBox">
@@ -1382,15 +1494,11 @@
           <label>Enter Admin Data Portal Password</label>
           <input type="password" id="portalPasswordInput" placeholder="Enter password" />
         </div>
-        <button class="btn btn-gold btn-block" onclick="unlockDataPortal()">Unlock Data Storage</button>
+        <button class="btn btn-gold btn-block" onclick="unlockDataPortal()">Unlock Portal</button>
       </div>
       <div id="portalContentBox" class="hidden">
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-          <button class="btn btn-sm" onclick="downloadPortalJson()">⬇️ Download JSON</button>
-          <button class="btn btn-danger btn-sm" onclick="wipeAllData()">⚠️ Reset All Storage</button>
-        </div>
-        <div id="portalStats" style="font-size:0.82rem; color:var(--gold);"></div>
-        <pre class="json-dump" id="portalJsonDump"></pre>
+        <div id="portalStats" style="font-size:0.84rem; color:var(--gold); margin-bottom:10px; font-weight:700;"></div>
+        <div id="portalUsersList"></div>
       </div>
     </div>
   </div>
@@ -1410,7 +1518,77 @@
     let cloudConnected = false;
     let cloudErrorMsg = "";
 
-    /* 1. BILLIONAIRE QUOTES ON SPENDING MONEY */
+    /* 1. 10 PROFILE AVATARS (5 SACRED FLOWERS + 5 BIGGER HOLY RIVERS) */
+    const AVATARS = [
+      // 5 Flowers
+      {
+        id: "rose",
+        category: "flower",
+        name: "Rose",
+        svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="#1a0b16" stroke="#fb7185" stroke-width="2"/><path d="M32 48V38" stroke="#34d399" stroke-width="3" stroke-linecap="round"/><path d="M32 43C25 43 23 38 28 37" fill="#34d399"/><circle cx="32" cy="26" r="13" fill="#e11d48"/><path d="M23 24C23 18 41 18 41 24C41 31 36 35 32 35C28 35 23 31 23 24Z" fill="#fb7185"/><path d="M27 23C27 19 37 19 37 23C37 27 32 29 32 29C32 29 27 27 27 23Z" fill="#ffe4e6"/></svg>`
+      },
+      {
+        id: "lotus",
+        category: "flower",
+        name: "Lotus",
+        svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="#091a32" stroke="#fbbf24" stroke-width="2"/><path d="M32 14C26 24 26 36 32 44C38 36 38 24 32 14Z" fill="#f472b6"/><path d="M20 22C18 32 23 40 32 44C29 34 25 27 20 22Z" fill="#fb7185"/><path d="M44 22C46 32 41 40 32 44C35 34 39 27 44 22Z" fill="#fb7185"/><path d="M13 33C16 41 24 45 32 45C24 40 18 36 13 33Z" fill="#38bdf8"/><path d="M51 33C48 41 40 45 32 45C40 40 46 36 51 33Z" fill="#38bdf8"/><circle cx="32" cy="34" r="3" fill="#fbbf24"/></svg>`
+      },
+      {
+        id: "lily",
+        category: "flower",
+        name: "Lily",
+        svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="#0d1f38" stroke="#e2e8f0" stroke-width="2"/><path d="M32 12L27 29L32 34L37 29L32 12Z" fill="#f8fafc"/><path d="M14 27L28 32L32 29L27 23L14 27Z" fill="#e2e8f0"/><path d="M50 27L36 32L32 29L37 23L50 27Z" fill="#e2e8f0"/><path d="M20 46L30 34L27 30L18 38L20 46Z" fill="#cbd5e1"/><path d="M44 46L34 34L37 30L46 38L44 46Z" fill="#cbd5e1"/><circle cx="32" cy="30" r="4" fill="#fbbf24"/></svg>`
+      },
+      {
+        id: "daisy",
+        category: "flower",
+        name: "Daisy",
+        svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="#0b1d36" stroke="#fde047" stroke-width="2"/><ellipse cx="32" cy="17" rx="4" ry="8" fill="#ffffff"/><ellipse cx="32" cy="47" rx="4" ry="8" fill="#ffffff"/><ellipse cx="17" cy="32" rx="8" ry="4" fill="#ffffff"/><ellipse cx="47" cy="32" rx="8" ry="4" fill="#ffffff"/><ellipse cx="21" cy="21" rx="4" ry="7" transform="rotate(-45 21 21)" fill="#f1f5f9"/><ellipse cx="43" cy="43" rx="4" ry="7" transform="rotate(-45 43 43)" fill="#f1f5f9"/><ellipse cx="43" cy="21" rx="4" ry="7" transform="rotate(45 43 21)" fill="#f1f5f9"/><ellipse cx="21" cy="43" rx="4" ry="7" transform="rotate(45 21 43)" fill="#f1f5f9"/><circle cx="32" cy="32" r="8" fill="#fbbf24"/></svg>`
+      },
+      {
+        id: "marigold",
+        category: "flower",
+        name: "Marigold",
+        svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="#1c1108" stroke="#f59e0b" stroke-width="2"/><circle cx="32" cy="32" r="17" fill="#ea580c"/><circle cx="32" cy="32" r="13" fill="#f97316" stroke="#fed7aa" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="32" cy="32" r="8" fill="#fbbf24" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="2 2"/><circle cx="32" cy="32" r="3.5" fill="#b45309"/></svg>`
+      },
+      // 5 Bigger Holy Rivers
+      {
+        id: "ganga",
+        category: "river",
+        name: "Ganga",
+        svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="#07192e" stroke="#38bdf8" stroke-width="2"/><path d="M12 32L24 16L34 28L44 15L52 32H12Z" fill="#e2e8f0" opacity="0.85"/><path d="M28 24C26 32 36 36 30 44C26 49 34 52 42 52" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><path d="M12 45C19 41 25 49 32 45C39 41 45 49 52 45" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: "yamuna",
+        category: "river",
+        name: "Yamuna",
+        svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="#061229" stroke="#60a5fa" stroke-width="2"/><circle cx="44" cy="18" r="5" fill="#fde68a"/><path d="M10 34C18 28 26 40 34 34C42 28 48 36 54 33" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/><path d="M10 43C18 37 26 49 34 43C42 37 48 45 54 42" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/><path d="M14 50C22 46 30 53 38 49C44 46 49 50 52 49" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: "godavari",
+        category: "river",
+        name: "Godavari",
+        svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="#091b33" stroke="#fbbf24" stroke-width="2"/><circle cx="32" cy="24" r="9" fill="#fbbf24" opacity="0.9"/><path d="M10 35C20 30 28 40 38 35C45 31 50 35 54 34" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/><path d="M10 44C20 39 28 49 38 44C45 40 50 44 54 43" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: "narmada",
+        category: "river",
+        name: "Narmada",
+        svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="#061b26" stroke="#34d399" stroke-width="2"/><path d="M10 28Q24 22 32 28T54 28" stroke="#10b981" stroke-width="3.5" stroke-linecap="round"/><path d="M10 37Q24 31 32 37T54 37" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"/><path d="M12 46Q24 40 32 46T52 46" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: "kaveri",
+        category: "river",
+        name: "Kaveri",
+        svg: `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="30" fill="#081830" stroke="#7dd3fc" stroke-width="2"/><path d="M26 28V18L32 13L38 18V28H26Z" fill="#fbbf24"/><path d="M10 36C18 31 26 41 34 36C42 31 48 39 54 35" stroke="#0ea5e9" stroke-width="4" stroke-linecap="round"/><path d="M12 45C20 40 28 49 36 45C44 41 49 46 53 44" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/></svg>`
+      }
+    ];
+
+    function getAvatarObj(avatarId) {
+      return AVATARS.find(a => a.id === avatarId) || AVATARS[1]; // Default Lotus
+    }
+
+    /* 2. BILLIONAIRE QUOTES ON SPENDING MONEY */
     const QUOTES = [
       { text: "Do not save what is left after spending, but spend what is left after saving.", author: "Warren Buffett" },
       { text: "If you buy things you do not need, soon you will have to sell things you need.", author: "Warren Buffett" },
@@ -1422,7 +1600,7 @@
       { text: "Your time and money are limited, so don't waste them living someone else's financial habits.", author: "Steve Jobs" }
     ];
 
-    /* 2. 15 CURRENCIES */
+    /* 3. 15 CURRENCIES */
     const CURRENCIES = [
       { code: "INR", symbol: "₹", name: "Indian Rupee" },
       { code: "USD", symbol: "$", name: "US Dollar" },
@@ -1441,7 +1619,7 @@
       { code: "SAR", symbol: "﷼", name: "Saudi Riyal" }
     ];
 
-    /* 3. 15 LANGUAGES */
+    /* 4. 15 LANGUAGES */
     const LANGUAGES = [
       { code: "en", label: "English" },
       { code: "hi", label: "हिन्दी (Hindi)" },
@@ -1461,24 +1639,24 @@
     ];
 
     const I18N = {
-      en: { tagline: "Equanimous Expense Splitter", login: "Login", signup: "Sign Up", menuDashboard: "Dashboard", menuGroup: "Group", menuPex: "P-Ex", menuChart: "Pie Chart", menuLogout: "Log Out", joinGroupTitle: "🔑 Join a Group", createGroupTitle: "✨ Create a Group", createBtn: "Create Group" },
-      hi: { tagline: "समान खर्च विभाजन ऐप", login: "लॉगिन", signup: "साइन अप", menuDashboard: "डैशबोर्ड", menuGroup: "ग्रुप", menuPex: "निजी खर्च", menuChart: "पाई चार्ट", menuLogout: "लॉग आउट", joinGroupTitle: "🔑 ग्रुप जॉइन करें", createGroupTitle: "✨ नया ग्रुप बनाएं", createBtn: "Create Group" },
-      bn: { tagline: "সমতা খরচ বিভাজন অ্যাপ", login: "লগইন", signup: "সাইন আপ", menuDashboard: "ড্যাশবোর্ড", menuGroup: "গ্রুপ", menuPex: "ব্যক্তিগত খরচ", menuChart: "পাই চার্ট", menuLogout: "লগ আউট", joinGroupTitle: "🔑 গ্রুপে যোগ দিন", createGroupTitle: "✨ গ্রুপ তৈরি করুন", createBtn: "Create Group" },
-      mr: { tagline: "समता खर्च वाटप अ‍ॅप", login: "लॉगिन", signup: "साइन अप", menuDashboard: "डॅशबोर्ड", menuGroup: "ग्रुप", menuPex: "वैयक्तिक खर्च", menuChart: "पाय चार्ट", menuLogout: "लॉग आउट", joinGroupTitle: "🔑 ग्रुप जॉईन करा", createGroupTitle: "✨ ग्रुप तयार करा", createBtn: "Create Group" },
-      gu: { tagline: "સમતા ખર્ચ વિભાજન એપ", login: "લૉગિન", signup: "સાઇન અપ", menuDashboard: "ડેશબોર્ડ", menuGroup: "ગ્રુપ", menuPex: "અંગત ખર્ચ", menuChart: "પાઇ ચાર્ટ", menuLogout: "લૉગ આઉટ", joinGroupTitle: "🔑 ગ્રુપ જોડાઓ", createGroupTitle: "✨ ગ્રુપ બનાવો", createBtn: "Create Group" },
-      ta: { tagline: "சமதா செலவு பகிர்வு செயலி", login: "உள்நுழை", signup: "பதிவு செய்", menuDashboard: "முகப்பு", menuGroup: "குழு", menuPex: "தனிப்பட்ட செலவு", menuChart: "பை விளக்கப்படம்", menuLogout: "வெளியேறு", joinGroupTitle: "🔑 குழுவில் சேர்", createGroupTitle: "✨ குழு உருவாக்கு", createBtn: "Create Group" },
-      te: { tagline: "సమత ఖర్చుల విభజన యాప్", login: "లాగిన్", signup: "సైన్ అప్", menuDashboard: "డాష్‌బోర్డ్", menuGroup: "గ్రూప్", menuPex: "వ్యక్తిగత ఖర్చు", menuChart: "పై చార్ట్", menuLogout: "లాగ్ అవుట్", joinGroupTitle: "🔑 గ్రూప్‌లో చేరండి", createGroupTitle: "✨ గ్రూప్ సృష్టించండి", createBtn: "Create Group" },
-      kn: { tagline: "ಸಮತಾ ವೆಚ್ಚ ಹಂಚಿಕೆ ಆಪ್", login: "ಲಾಗಿನ್", signup: "ಸೈನ್ ಅಪ್", menuDashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್", menuGroup: "ಗುಂಪು", menuPex: "ವೈಯಕ್ತಿಕ ವೆಚ್ಚ", menuChart: "ಪೈ ಚಾರ್ಟ್", menuLogout: "ಲಾಗ್ ಔಟ್", joinGroupTitle: "🔑 ಗುಂಪಿಗೆ ಸೇರಿ", createGroupTitle: "✨ ಗುಂಪು ರಚಿಸಿ", createBtn: "Create Group" },
-      ml: { tagline: "സമത ചെലവ് പങ്കിടൽ ആപ്പ്", login: "ലോഗിൻ", signup: "സൈൻ അപ്പ്", menuDashboard: "ഡാഷ്ബോർഡ്", menuGroup: "ഗ്രൂപ്പ്", menuPex: "വ്യക്തിഗത ചെലവ്", menuChart: "പൈ ചാർട്ട്", menuLogout: "ലോഗൗട്ട്", joinGroupTitle: "🔑 ഗ്രൂപ്പിൽ ചേരുക", createGroupTitle: "✨ ഗ്രൂപ്പ് നിർമ്മിക്കുക", createBtn: "Create Group" },
-      pa: { tagline: "ਸਮਤਾ ਖਰਚ ਵੰਡ ਐਪ", login: "ਲੌਗਇਨ", signup: "ਸਾਈਨ ਅੱਪ", menuDashboard: "ਡੈਸ਼ਬੋਰਡ", menuGroup: "ਗਰੁੱਪ", menuPex: "ਨਿੱਜੀ ਖਰਚ", menuChart: "ਪਾਈ ਚਾਰਟ", menuLogout: "ਲੌਗ ਆਉਟ", joinGroupTitle: "🔑 ਗਰੁੱਪ ਜੁਆਇਨ ਕਰੋ", createGroupTitle: "✨ ਗਰੁੱਪ ਬਣਾਓ", createBtn: "Create Group" },
-      or: { tagline: "ସମତା ଖର୍ଚ୍ଚ ବଣ୍ଟନ ଆପ୍", login: "ଲଗଇନ୍", signup: "ସାଇନ୍ ଅପ୍", menuDashboard: "ଡ୍ୟାସବୋର୍ଡ", menuGroup: "ଗ୍ରୁପ୍", menuPex: "ବ୍ୟକ୍ତିଗତ ଖର୍ଚ୍ଚ", menuChart: "ପାଇ ଚାର୍ଟ", menuLogout: "ଲଗ୍ ଆଉଟ୍", joinGroupTitle: "🔑 ଗ୍ରୁପ୍ ଯୋଗ ଦିଅନ୍ତୁ", createGroupTitle: "✨ ଗ୍ରୁପ୍ ତିଆରି କରନ୍ତୁ", createBtn: "Create Group" },
-      es: { tagline: "Divisor Equitativo de Gastos", login: "Iniciar Sesión", signup: "Registrarse", menuDashboard: "Panel", menuGroup: "Grupo", menuPex: "P-Ex", menuChart: "Gráfico", menuLogout: "Salir", joinGroupTitle: "🔑 Unirse a Grupo", createGroupTitle: "✨ Crear Grupo", createBtn: "Create Group" },
-      fr: { tagline: "Partage Équitable des Dépenses", login: "Connexion", signup: "Inscription", menuDashboard: "Tableau", menuGroup: "Groupe", menuPex: "P-Ex", menuChart: "Graphique", menuLogout: "Déconnexion", joinGroupTitle: "🔑 Rejoindre", createGroupTitle: "✨ Créer un Groupe", createBtn: "Create Group" },
-      de: { tagline: "Gerechte Kostenteilung", login: "Anmelden", signup: "Registrieren", menuDashboard: "Übersicht", menuGroup: "Gruppe", menuPex: "P-Ex", menuChart: "Diagramm", menuLogout: "Abmelden", joinGroupTitle: "🔑 Beitreten", createGroupTitle: "✨ Gruppe Erstellen", createBtn: "Create Group" },
-      ja: { tagline: "公平な割り勘アプリ", login: "ログイン", signup: "新規登録", menuDashboard: "ホーム", menuGroup: "グループ", menuPex: "個人支出", menuChart: "円グラフ", menuLogout: "ログアウト", joinGroupTitle: "🔑 グループ参加", createGroupTitle: "✨ グループ作成", createBtn: "Create Group" }
+      en: { tagline: "Equanimous Expense Splitter", login: "Login", signup: "Sign Up", menuDashboard: "Dashboard", menuGroup: "Group", menuPex: "P-Ex", menuChart: "Pie Chart", menuSettings: "Settings", joinGroupTitle: "🔑 Join a Group", createGroupTitle: "✨ Create a Group", createBtn: "Create Group" },
+      hi: { tagline: "समान खर्च विभाजन ऐप", login: "लॉगिन", signup: "साइन अप", menuDashboard: "डैशबोर्ड", menuGroup: "ग्रुप", menuPex: "निजी खर्च", menuChart: "पाई चार्ट", menuSettings: "सेटिंग्स", joinGroupTitle: "🔑 ग्रुप जॉइन करें", createGroupTitle: "✨ नया ग्रुप बनाएं", createBtn: "Create Group" },
+      bn: { tagline: "সমতা খরচ বিভাজন অ্যাপ", login: "লগইন", signup: "সাইন আপ", menuDashboard: "ড্যাশবোর্ড", menuGroup: "গ্রুপ", menuPex: "ব্যক্তিগত খরচ", menuChart: "পাই চার্ট", menuSettings: "সেটিংস", joinGroupTitle: "🔑 গ্রুপে যোগ দিন", createGroupTitle: "✨ গ্রুপ তৈরি করুন", createBtn: "Create Group" },
+      mr: { tagline: "समता खर्च वाटप अ‍ॅप", login: "लॉगिन", signup: "साइन अप", menuDashboard: "डॅशबोर्ड", menuGroup: "ग्रुप", menuPex: "वैयक्तिक खर्च", menuChart: "पाय चार्ट", menuSettings: "सेटिंग्ज", joinGroupTitle: "🔑 ग्रुप जॉईन करा", createGroupTitle: "✨ ग्रुप तयार करा", createBtn: "Create Group" },
+      gu: { tagline: "સમતા ખર્ચ વિભાજન એપ", login: "લૉગિન", signup: "સાઇન અપ", menuDashboard: "ડેશબોર્ડ", menuGroup: "ગ્રુપ", menuPex: "અંગત ખર્ચ", menuChart: "પાઇ ચાર્ટ", menuSettings: "સેટિંગ્સ", joinGroupTitle: "🔑 ગ્રુપ જોડાઓ", createGroupTitle: "✨ ગ્રુપ બનાવો", createBtn: "Create Group" },
+      ta: { tagline: "சமதா செலவு பகிர்வு செயலி", login: "உள்நுழை", signup: "பதிவு செய்", menuDashboard: "முகப்பு", menuGroup: "குழு", menuPex: "தனிப்பட்ட செலவு", menuChart: "பை விளக்கப்படம்", menuSettings: "அமைப்புகள்", joinGroupTitle: "🔑 குழுவில் சேர்", createGroupTitle: "✨ குழு உருவாக்கு", createBtn: "Create Group" },
+      te: { tagline: "సమత ఖర్చుల విభజన యాప్", login: "లాగిన్", signup: "సైన్ అప్", menuDashboard: "డాష్‌బోర్డ్", menuGroup: "గ్రూప్", menuPex: "వ్యక్తిగత ఖర్చు", menuChart: "పై చార్ట్", menuSettings: "సెట్టింగ్‌లు", joinGroupTitle: "🔑 గ్రూప్‌లో చేరండి", createGroupTitle: "✨ గ్రూప్ సృష్టించండి", createBtn: "Create Group" },
+      kn: { tagline: "ಸಮತಾ ವೆಚ್ಚ ಹಂಚಿಕೆ ಆಪ್", login: "ಲಾಗಿನ್", signup: "ಸೈನ್ ಅಪ್", menuDashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್", menuGroup: "ಗುಂಪು", menuPex: "ವೈಯಕ್ತಿಕ ವೆಚ್ಚ", menuChart: "ಪೈ ಚಾರ್ಟ್", menuSettings: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು", joinGroupTitle: "🔑 ಗುಂಪಿಗೆ ಸೇರಿ", createGroupTitle: "✨ ಗುಂಪು ರಚಿಸಿ", createBtn: "Create Group" },
+      ml: { tagline: "സമത ചെലവ് പങ്കിടൽ ആപ്പ്", login: "ലോഗിൻ", signup: "സൈൻ അപ്പ്", menuDashboard: "ഡാഷ്ബോർഡ്", menuGroup: "ഗ്രൂപ്പ്", menuPex: "വ്യക്തിഗത ചെലവ്", menuChart: "പൈ ചാർട്ട്", menuSettings: "ക്രമീകരണങ്ങൾ", joinGroupTitle: "🔑 ഗ്രൂപ്പിൽ ചേരുക", createGroupTitle: "✨ ഗ്രൂപ്പ് നിർമ്മിക്കുക", createBtn: "Create Group" },
+      pa: { tagline: "ਸਮਤਾ ਖਰਚ ਵੰਡ ਐਪ", login: "ਲੌਗਇਨ", signup: "ਸਾਈਨ ਅੱਪ", menuDashboard: "ਡੈਸ਼ਬੋਰਡ", menuGroup: "ਗਰੁੱਪ", menuPex: "ਨਿੱਜੀ ਖਰਚ", menuChart: "ਪਾਈ ਚਾਰਟ", menuSettings: "ਸੈਟਿੰਗਾਂ", joinGroupTitle: "🔑 ਗਰੁੱਪ ਜੁਆਇਨ ਕਰੋ", createGroupTitle: "✨ ਗਰੁੱਪ ਬਣਾਓ", createBtn: "Create Group" },
+      or: { tagline: "ସମତା ଖର୍ଚ୍ଚ ବଣ୍ଟନ ଆପ୍", login: "ଲଗଇନ୍", signup: "ସାଇନ୍ ଅପ୍", menuDashboard: "ଡ୍ୟାସବୋର୍ଡ", menuGroup: "ଗ୍ରୁପ୍", menuPex: "ବ୍ୟକ୍ତିଗତ ଖର୍ଚ୍ଚ", menuChart: "ପାଇ ଚାର୍ଟ", menuSettings: "ସେଟିଂସ୍", joinGroupTitle: "🔑 ଗ୍ରୁପ୍ ଯୋଗ ଦିଅନ୍ତୁ", createGroupTitle: "✨ ଗ୍ରୁପ୍ ତିଆରି କରନ୍ତୁ", createBtn: "Create Group" },
+      es: { tagline: "Divisor Equitativo de Gastos", login: "Iniciar Sesión", signup: "Registrarse", menuDashboard: "Panel", menuGroup: "Grupo", menuPex: "P-Ex", menuChart: "Gráfico", menuSettings: "Ajustes", joinGroupTitle: "🔑 Unirse a Grupo", createGroupTitle: "✨ Crear Grupo", createBtn: "Create Group" },
+      fr: { tagline: "Partage Équitable des Dépenses", login: "Connexion", signup: "Inscription", menuDashboard: "Tableau", menuGroup: "Groupe", menuPex: "P-Ex", menuChart: "Graphique", menuSettings: "Paramètres", joinGroupTitle: "🔑 Rejoindre", createGroupTitle: "✨ Créer un Groupe", createBtn: "Create Group" },
+      de: { tagline: "Gerechte Kostenteilung", login: "Anmelden", signup: "Registrieren", menuDashboard: "Übersicht", menuGroup: "Gruppe", menuPex: "P-Ex", menuChart: "Diagramm", menuSettings: "Einstellungen", joinGroupTitle: "🔑 Beitreten", createGroupTitle: "✨ Gruppe Erstellen", createBtn: "Create Group" },
+      ja: { tagline: "公平な割り勘アプリ", login: "ログイン", signup: "新規登録", menuDashboard: "ホーム", menuGroup: "グループ", menuPex: "個人支出", menuChart: "円グラフ", menuSettings: "設定", joinGroupTitle: "🔑 グループ参加", createGroupTitle: "✨ グループ作成", createBtn: "Create Group" }
     };
 
-    /* 4. STORAGE STATE & PER-NODE FIREBASE REAL-TIME SYNC */
+    /* 5. STORAGE STATE & PER-NODE FIREBASE REAL-TIME SYNC */
     const STORAGE_KEY = "samata_db_v1";
     const LOCAL_PREFS_KEY = "samata_local_prefs_v1";
     let localPrefs = loadLocalPrefs();
@@ -1529,9 +1707,9 @@
 
     function showCloudStatusDetails() {
       if (cloudConnected) {
-        alert("🟢 Firebase Cloud Sync Live hai!\nSabhi users, groups, aur expenses real-time sync ho rahe hain.");
+        alert("🟢 Firebase Cloud Sync is Live!\nAll users, groups, and expenses are syncing in real time.");
       } else {
-        alert("🔴 Firebase Cloud Sync Error:\n\n" + (cloudErrorMsg || "Abhi connect ho raha hai. Internet aur Firebase settings check karein.") + "\n\nCheck karein:\n1. Firebase Authentication -> Anonymous ON ho\n2. Realtime Database -> Rules published hon\n3. Live GitHub Pages URL (https://trickydhiraj-boop.github.io/samata/) par khol rahe hon.");
+        alert("🔴 Firebase Cloud Sync Error:\n\n" + (cloudErrorMsg || "Connecting to Firebase. Please check your internet connection and Firebase settings.") + "\n\nPlease verify:\n1. Firebase Authentication -> Anonymous is enabled\n2. Realtime Database -> Rules are published\n3. You are opening the live GitHub Pages URL (https://trickydhiraj-boop.github.io/samata/).");
       }
     }
 
@@ -1546,6 +1724,7 @@
       const groups = toArray(base.groups).map(g => ({
         ...g,
         notificationsMuted: Boolean(g.notificationsMuted),
+        mutedBy: (g.mutedBy && typeof g.mutedBy === "object") ? g.mutedBy : {},
         members: toArray(g.members),
         expenses: toArray(g.expenses).map(e => ({ ...e, shares: e.shares || {} })),
         settlements: toArray(g.settlements)
@@ -1566,7 +1745,7 @@
       const notifications = toArray(base.notifications).sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
 
       return {
-        users: toArray(base.users),
+        users: toArray(base.users).map(u => ({ ...u, avatar: u.avatar || "lotus" })),
         groups,
         pex,
         notifications,
@@ -1589,7 +1768,6 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
     }
 
-    /* Per-node cloud sync helpers (prevents Phone 2 from ever overwriting Phone 1's groups!) */
     function syncUserToCloud(user) {
       saveLocalCache();
       if (firebaseDbRef && cloudConnected) {
@@ -1652,7 +1830,7 @@
 
     function initFirebase() {
       if (!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.databaseURL || typeof firebase === "undefined") {
-        setCloudStatus("err", "Firebase SDK load nahi hua. Internet check karein.");
+        setCloudStatus("err", "Firebase SDK failed to load. Please check your internet connection.");
         return;
       }
       setCloudStatus("connecting");
@@ -1697,7 +1875,6 @@
             .then(() => startSync())
             .catch(err => {
               setCloudStatus("err", "Auth Error (" + (err.code || "unknown") + "): " + err.message);
-              // Still try reading in case RTDB rules allow public access
               startSync();
             });
         } else {
@@ -1713,7 +1890,7 @@
       return `${curr.symbol}${Number(amount || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
     }
 
-    /* 5. INITIALIZATION */
+    /* 6. INITIALIZATION */
     function init() {
       const langSel = document.getElementById("langSelect");
       LANGUAGES.forEach(l => {
@@ -1764,7 +1941,7 @@
       });
     }
 
-    /* 6. QUOTES & CAPTCHA */
+    /* 7. QUOTES & CAPTCHA */
     function renderQuote() {
       const q = QUOTES[quoteIndex];
       document.getElementById("quoteText").textContent = `"${q.text}"`;
@@ -1798,7 +1975,7 @@
       document.getElementById("captchaDisplay").textContent = code;
     }
 
-    /* 7. AUTHENTICATION (6-CHAR LETTERS &/OR NUMBERS PASSWORD) & LOGOUT CONFIRMATION */
+    /* 8. AUTHENTICATION & LOGOUT CONFIRMATION */
     function switchAuthTab(tab) {
       document.getElementById("tabLogin").classList.toggle("active", tab === "login");
       document.getElementById("tabSignup").classList.toggle("active", tab === "signup");
@@ -1831,7 +2008,7 @@
         return;
       }
 
-      const newUser = { name, userId, password, createdAt: new Date().toISOString() };
+      const newUser = { name, userId, password, avatar: "lotus", createdAt: new Date().toISOString() };
       db.users.push(newUser);
       await syncUserToCloud(newUser);
       loginSuccess(newUser);
@@ -1862,7 +2039,6 @@
       document.getElementById("authSection").classList.add("hidden");
       document.getElementById("appSection").classList.remove("hidden");
       document.getElementById("topNotifBell").classList.remove("hidden");
-      document.getElementById("welcomeUser").textContent = `🙏 Namaste, ${user.name} (@${user.userId})`;
       switchMenu("dashboard");
       refreshAllViews();
     }
@@ -1888,9 +2064,9 @@
       generateCaptcha();
     }
 
-    /* 8. NAVIGATION & TOP BELL NOTIFICATIONS */
+    /* 9. NAVIGATION & TOP BELL NOTIFICATIONS */
     function switchMenu(menu) {
-      ["dashboard", "group", "pex", "chart"].forEach(m => {
+      ["dashboard", "group", "pex", "chart", "settings"].forEach(m => {
         document.getElementById(`view-${m}`).classList.toggle("hidden", m !== menu);
         document.getElementById(`nav-${m}`).classList.toggle("active", m === menu);
       });
@@ -1962,6 +2138,10 @@
 
     function refreshAllViews() {
       if (!currentUser) return;
+      const av = getAvatarObj(currentUser.avatar);
+      document.getElementById("headerUserAvatar").innerHTML = av.svg;
+      document.getElementById("welcomeUser").textContent = `Namaste, ${currentUser.name} (@${currentUser.userId})`;
+
       const myGroups = getUserGroups();
       document.getElementById("groupCountBadge").textContent = `${myGroups.length} / 15 Groups`;
       updateBellBadge();
@@ -1971,9 +2151,10 @@
       renderPexView();
       populateChartGroupDropdown();
       renderCharts();
+      renderSettingsView();
     }
 
-    /* 9. CREATE & JOIN GROUP (15 GROUP LIMIT + 10-CHAR MIXED CODE WITH SYMBOLS, UPPER, LOWER, DIGITS) */
+    /* 10. CREATE, JOIN & LEAVE GROUP */
     function generateGroupCode() {
       const symbols = "&#~¢@$%!";
       const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -2030,10 +2211,18 @@
       }
     }
 
+    function isGroupMutedForUser(group, uid) {
+      if (!group) return false;
+      if (group.mutedBy && typeof group.mutedBy[fbKey(uid)] === "boolean") {
+        return group.mutedBy[fbKey(uid)];
+      }
+      return Boolean(group.notificationsMuted);
+    }
+
     async function handleCreateGroup() {
       const myGroups = getUserGroups();
       if (myGroups.length >= 15) {
-        alert("Limit reached: You can join or create up to 15 groups at a time. Please delete one existing group first.");
+        alert("Limit reached: You can join or create up to 15 groups at a time. Please delete or leave one existing group first.");
         return;
       }
 
@@ -2047,7 +2236,7 @@
       }
 
       if (!cloudConnected) {
-        alert("Warning: Cloud sync abhi connected nahi hai (upar Sync Error button tap karke reason dekhein). Group abhi sirf is phone par save hoga.");
+        alert("Warning: Cloud sync is not connected yet (tap the Sync Error button at the top for details). This group will be saved locally on this device for now.");
       }
 
       const code = generateGroupCode();
@@ -2059,6 +2248,7 @@
         splitMode,
         creatorId: currentUser.userId,
         notificationsMuted: false,
+        mutedBy: {},
         members: [
           { userId: currentUser.userId, name: currentUser.name, percent: 100, p: 1, q: 1 }
         ],
@@ -2080,7 +2270,7 @@
     async function handleJoinGroup() {
       const myGroups = getUserGroups();
       if (myGroups.length >= 15) {
-        alert("Limit reached: You already have 15 groups. Delete one group to join a 16th.");
+        alert("Limit reached: You already have 15 groups. Delete or leave one group to join a 16th.");
         return;
       }
 
@@ -2091,16 +2281,15 @@
       }
 
       if (!cloudConnected) {
-        alert("Cloud sync abhi connected nahi hai! Upar red Sync Error badge par tap karke reason check karein.");
+        alert("Cloud sync is not connected yet! Tap the red Sync Error badge at the top to check the reason.");
         return;
       }
 
-      // Always pull latest groups directly from Firebase before checking code
       await fetchLatestCloudData();
 
       const target = db.groups.find(g => String(g.code).trim() === code);
       if (!target) {
-        alert("No group found with that exact 10-character code. Please use the Copy Code button from the creator's group to avoid symbol/letter mistakes.");
+        alert("No group found with that exact 10-character code. Please use the Copy Code button from the creator's group to avoid symbol or letter mistakes.");
         return;
       }
 
@@ -2160,7 +2349,7 @@
 
       const existingUser = db.users.find(u => u.userId === cleanId);
       if (!existingUser) {
-        alert(`User ID "@${cleanId}" Samata par registered nahi hai! Sirf registered account wale user ko hi add kiya ja sakta hai.`);
+        alert(`User ID "@${cleanId}" is not registered on Samata! Only users with a registered account can be added.`);
         return;
       }
 
@@ -2179,13 +2368,16 @@
     }
 
     function notifyUser(msg, group = null) {
-      if (group && group.notificationsMuted) return;
-      document.getElementById("latestNotifText").textContent = "🔔 " + msg;
       if (!currentUser) return;
-      if (!db.notifications) db.notifications = [];
       const recipients = group
-        ? group.members.map(m => m.userId)
+        ? group.members.map(m => m.userId).filter(uid => !isGroupMutedForUser(group, uid))
         : [currentUser.userId];
+
+      if (recipients.includes(currentUser.userId)) {
+        document.getElementById("latestNotifText").textContent = "🔔 " + msg;
+      }
+
+      if (!db.notifications) db.notifications = [];
       const nowMs = Date.now();
       const nowStr = new Date().toLocaleString();
       recipients.forEach((uid, idx) => {
@@ -2207,7 +2399,7 @@
       updateBellBadge();
     }
 
-    /* 10. GROUP WORKSPACE, EXPENSE SPLITTING & 3 SUB-TABS */
+    /* 11. GROUP WORKSPACE, EXPENSE SPLITTING & 3 SUB-TABS */
     function renderGroupList() {
       const container = document.getElementById("groupListContainer");
       const groups = getUserGroups();
@@ -2236,7 +2428,7 @@
 
     function selectActiveGroup(id) {
       activeGroupId = id;
-      document.getElementById("creatorDropdown").classList.add("hidden");
+      document.getElementById("groupDotsDropdown").classList.add("hidden");
       renderGroupList();
       renderActiveGroup();
     }
@@ -2250,9 +2442,8 @@
       }
       ws.classList.remove("hidden");
 
-      if (typeof group.notificationsMuted !== "boolean") {
-        group.notificationsMuted = false;
-      }
+      const mutedForMe = isGroupMutedForUser(group, currentUser.userId);
+      const isCreator = group.creatorId === currentUser.userId;
 
       document.getElementById("agName").textContent = group.name;
       document.getElementById("agCodeBadge").textContent = `Code: ${group.code}`;
@@ -2260,7 +2451,7 @@
       document.getElementById("agBudgetBadge").textContent = `Budget: ${fmtMoney(group.budget)}`;
 
       const notifBadge = document.getElementById("agNotifBadge");
-      if (group.notificationsMuted) {
+      if (mutedForMe) {
         notifBadge.textContent = "🔕 Notifications Off";
         notifBadge.className = "badge badge-rose";
       } else {
@@ -2268,13 +2459,26 @@
         notifBadge.className = "badge badge-green";
       }
 
-      // STRICT CREATOR-ONLY CONTROLS (3 dots + Add Member ID)
-      const isCreator = group.creatorId === currentUser.userId;
-      document.getElementById("creatorDotsWrapper").classList.toggle("hidden", !isCreator);
-      document.getElementById("addMemberBtn").classList.toggle("hidden", !isCreator);
+      // Build 3-Dots Dropdown:
+      // Creator gets 3 options: 1. Change Percent/p/q Ratio, 2. Notification On/Off, 3. Delete the Group
+      // Non-Creator gets 2 options: 1. Notification On/Off, 2. Leave the Group
+      const dropdown = document.getElementById("groupDotsDropdown");
+      const notifLabel = mutedForMe ? "🔔 Notification On" : "🔕 Notification Off";
       if (isCreator) {
-        document.getElementById("notifToggleBtn").textContent = group.notificationsMuted ? "🔔 Notification On" : "🔕 Notification Off";
+        dropdown.innerHTML = `
+          <button onclick="openRatioModal()">⚖️ Change Percent / p/q Ratio</button>
+          <button onclick="toggleGroupNotifications()">${notifLabel}</button>
+          <button onclick="deleteActiveGroup()" style="color:var(--rose);">🗑️ Delete the Group</button>
+        `;
+      } else {
+        dropdown.innerHTML = `
+          <button onclick="toggleGroupNotifications()">${notifLabel}</button>
+          <button onclick="leaveActiveGroup()" style="color:var(--rose);">🚪 Leave the Group</button>
+        `;
       }
+
+      // Creator-only Add Member button
+      document.getElementById("addMemberBtn").classList.toggle("hidden", !isCreator);
 
       // Members & share chips
       document.getElementById("agMembersList").innerHTML = group.members.map(m => {
@@ -2569,15 +2773,15 @@
       renderActiveGroup();
     }
 
-    /* 11. CREATOR-ONLY THREE-DOTS OPTIONS */
-    function toggleCreatorMenu() {
+    /* 12. GROUP THREE-DOTS MENU ACTIONS (CREATOR & MEMBER) */
+    function toggleGroupDotsMenu() {
       const group = db.groups.find(g => g.id === activeGroupId);
-      if (!group || group.creatorId !== currentUser.userId) return;
-      document.getElementById("creatorDropdown").classList.toggle("hidden");
+      if (!group) return;
+      document.getElementById("groupDotsDropdown").classList.toggle("hidden");
     }
 
     function openRatioModal() {
-      document.getElementById("creatorDropdown").classList.add("hidden");
+      document.getElementById("groupDotsDropdown").classList.add("hidden");
       const group = db.groups.find(g => g.id === activeGroupId);
       if (!group || group.creatorId !== currentUser.userId) {
         alert("Only the group creator can change percentages or p/q ratios.");
@@ -2661,16 +2865,44 @@
     }
 
     async function toggleGroupNotifications() {
-      document.getElementById("creatorDropdown").classList.add("hidden");
+      document.getElementById("groupDotsDropdown").classList.add("hidden");
       const group = db.groups.find(g => g.id === activeGroupId);
-      if (!group || group.creatorId !== currentUser.userId) return;
-      group.notificationsMuted = !group.notificationsMuted;
+      if (!group) return;
+      if (!group.mutedBy) group.mutedBy = {};
+      const key = fbKey(currentUser.userId);
+      const currentlyMuted = isGroupMutedForUser(group, currentUser.userId);
+      group.mutedBy[key] = !currentlyMuted;
+      if (group.creatorId === currentUser.userId) {
+        group.notificationsMuted = !currentlyMuted;
+      }
       await syncGroupToCloud(group);
       renderActiveGroup();
     }
 
+    async function leaveActiveGroup() {
+      document.getElementById("groupDotsDropdown").classList.add("hidden");
+      const group = db.groups.find(g => g.id === activeGroupId);
+      if (!group) return;
+      if (group.creatorId === currentUser.userId) {
+        alert("Group creators cannot leave their own group. Use Delete the Group instead.");
+        return;
+      }
+      if (!confirm(`Are you sure you want to leave "${group.name}"?`)) return;
+
+      await fetchLatestCloudData();
+      const freshGroup = db.groups.find(g => g.id === activeGroupId) || group;
+      freshGroup.members = freshGroup.members.filter(m => m.userId !== currentUser.userId);
+      rebalanceEqualShares(freshGroup);
+      await syncGroupToCloud(freshGroup);
+
+      const leftName = freshGroup.name;
+      activeGroupId = null;
+      notifyUser(`You left the group "${leftName}".`);
+      refreshAllViews();
+    }
+
     async function deleteActiveGroup() {
-      document.getElementById("creatorDropdown").classList.add("hidden");
+      document.getElementById("groupDotsDropdown").classList.add("hidden");
       const group = db.groups.find(g => g.id === activeGroupId);
       if (!group || group.creatorId !== currentUser.userId) {
         alert("Only the group creator can delete this group.");
@@ -2684,7 +2916,7 @@
       refreshAllViews();
     }
 
-    /* 12. P-EX (PERSONAL EXPENSES — USER ENTERS PURPOSE & BUDGET AND CLICKS "SET") */
+    /* 13. P-EX (PERSONAL EXPENSES) */
     function getUserPex() {
       const key = fbKey(currentUser.userId);
       if (!db.pex[key]) {
@@ -2793,7 +3025,7 @@
       `).join("");
     }
 
-    /* 13. SVG PIE CHARTS */
+    /* 14. SVG PIE CHARTS */
     function populateChartGroupDropdown() {
       const sel = document.getElementById("chartGroupSelect");
       const prevVal = sel.value || "ALL";
@@ -2865,7 +3097,91 @@
         : buildPieSvg(pexSpent, pexBudget, pex.tripName);
     }
 
-    /* 14. DATA PORTAL (PASSWORD: SitaRam2026) */
+    /* 15. SETTINGS VIEW (1. Profile Avatars, 2. Modify Password, 3. Share Your Friends, 4. Logout) */
+    function renderSettingsView() {
+      if (!currentUser) return;
+      const selectedAv = getAvatarObj(currentUser.avatar);
+      document.getElementById("profileSelectedAvatarSvg").innerHTML = selectedAv.svg;
+      document.getElementById("profileUserName").textContent = currentUser.name;
+      document.getElementById("profileUserId").textContent = `@${currentUser.userId}`;
+      document.getElementById("profileAvatarLabel").textContent = selectedAv.name;
+
+      const renderAvatarCards = list => list.map(av => `
+        <button type="button" class="avatar-item ${av.id === selectedAv.id ? 'selected' : ''}" onclick="selectUserAvatar('${av.id}')">
+          ${av.svg}
+          <div class="avatar-name">${av.name}</div>
+        </button>
+      `).join("");
+
+      document.getElementById("flowerAvatarGrid").innerHTML = renderAvatarCards(AVATARS.filter(a => a.category === "flower"));
+      document.getElementById("riverAvatarGrid").innerHTML = renderAvatarCards(AVATARS.filter(a => a.category === "river"));
+    }
+
+    async function selectUserAvatar(avatarId) {
+      if (!currentUser) return;
+      currentUser.avatar = avatarId;
+      const idx = db.users.findIndex(u => u.userId === currentUser.userId);
+      if (idx !== -1) db.users[idx].avatar = avatarId;
+      await syncUserToCloud(currentUser);
+      const chosen = getAvatarObj(avatarId);
+      notifyUser(`Profile avatar updated to ${chosen.name}.`);
+      refreshAllViews();
+    }
+
+    async function handleModifyPassword(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const enteredUserId = document.getElementById("modPassUserId").value.trim().toLowerCase();
+      const oldPass = document.getElementById("modOldPassword").value.trim();
+      const newPass = document.getElementById("modNewPassword").value.trim();
+
+      if (enteredUserId !== currentUser.userId) {
+        alert("Entered User ID does not match your logged-in account.");
+        return;
+      }
+      if (oldPass !== currentUser.password) {
+        alert("Old password is incorrect.");
+        return;
+      }
+      if (!/^[A-Za-z0-9]{6}$/.test(newPass)) {
+        alert("New password must be exactly 6 characters using letters and/or numbers.");
+        return;
+      }
+      if (newPass === oldPass) {
+        alert("New password must be different from your old password.");
+        return;
+      }
+
+      currentUser.password = newPass;
+      const idx = db.users.findIndex(u => u.userId === currentUser.userId);
+      if (idx !== -1) db.users[idx].password = newPass;
+      await syncUserToCloud(currentUser);
+
+      document.getElementById("modPassUserId").value = "";
+      document.getElementById("modOldPassword").value = "";
+      document.getElementById("modNewPassword").value = "";
+      alert("Password updated successfully!");
+    }
+
+    function handleShareApp() {
+      const shareUrl = "https://trickydhiraj-boop.github.io/samata/";
+      const shareText = "Split group & personal expenses fairly with Samata — Equanimous Expense Splitter!";
+      if (navigator.share) {
+        navigator.share({
+          title: "Samata — Equanimous Expense Splitter",
+          text: shareText,
+          url: shareUrl
+        }).catch(() => {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(`${shareText} ${shareUrl}`)
+          .then(() => alert("Samata link copied! Paste and share it with your friends."))
+          .catch(() => prompt("Copy and share this link with your friends:", shareUrl));
+      } else {
+        prompt("Copy and share this link with your friends:", shareUrl);
+      }
+    }
+
+    /* 16. DATA PORTAL (PASSWORD: SitaRam2026 — ONLY SIGNED-UP USERS' NAME & USER ID) */
     function openDataPortal() {
       document.getElementById("portalPasswordInput").value = "";
       document.getElementById("portalAuthBox").classList.remove("hidden");
@@ -2886,30 +3202,21 @@
       await fetchLatestCloudData();
       document.getElementById("portalAuthBox").classList.add("hidden");
       document.getElementById("portalContentBox").classList.remove("hidden");
-      document.getElementById("portalStats").textContent =
-        `Users: ${db.users.length} | Groups: ${db.groups.length} | Personal Ledgers: ${Object.keys(db.pex).length}`;
-      document.getElementById("portalJsonDump").textContent = JSON.stringify(db, null, 2);
-    }
+      document.getElementById("portalStats").textContent = `Total Registered Users: ${db.users.length}`;
 
-    function downloadPortalJson() {
-      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `samata_backup_${Date.now()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function wipeAllData() {
-      if (!confirm("Erase all stored Samata users, groups, and expenses?")) return;
-      localStorage.removeItem(STORAGE_KEY);
-      db = normalizeDB({});
-      if (firebaseDbRef && cloudConnected) {
-        firebaseDbRef.remove().catch(() => {});
+      const listEl = document.getElementById("portalUsersList");
+      if (db.users.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--muted); font-size:0.85rem;">No users registered yet.</p>`;
+      } else {
+        listEl.innerHTML = db.users.map((u, idx) => `
+          <div class="tx-row">
+            <div class="tx-main">
+              <div class="tx-title">${idx + 1}. ${escapeHtml(u.name)}</div>
+              <div class="tx-meta" style="color:var(--cyan);">User ID: @${escapeHtml(u.userId)}</div>
+            </div>
+          </div>
+        `).join("");
       }
-      closeDataPortal();
-      confirmLogout();
     }
 
     function escapeHtml(str) {
