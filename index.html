@@ -4,10 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Samata — Equanimous Expense Splitter</title>
-  <!-- Firebase Realtime Database SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
     :root {
       --bg-void: #040810;
@@ -168,45 +164,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-    }
-
-    /* Illustration Showcase Cards */
-    .scene-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .scene-card {
-      background: linear-gradient(155deg, #0b1b35 0%, #071224 100%);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: var(--radius);
-      padding: 12px;
-      text-align: center;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
-    }
-
-    .scene-card svg {
-      width: 100%;
-      height: auto;
-      max-height: 155px;
-      border-radius: 10px;
-      display: block;
-      margin: 0 auto 8px;
-    }
-
-    .scene-title {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 3px;
-    }
-
-    .scene-caption {
-      font-size: 0.75rem;
-      color: var(--muted);
-      line-height: 1.35;
     }
 
     /* Quotes Carousel on Auth */
@@ -444,7 +401,6 @@
 
     @media (max-width: 640px) {
       .grid-2 { grid-template-columns: 1fr; }
-      .scene-grid { grid-template-columns: 1fr; }
       .nav-item { font-size: 0.7rem; }
     }
 
@@ -722,8 +678,8 @@
             <input type="text" id="loginUserId" placeholder="e.g. krishna_das" required />
           </div>
           <div class="form-group">
-            <label data-i18n="password6">6-Character Password (Letters & Numbers)</label>
-            <input type="password" id="loginPassword" minlength="6" maxlength="6" pattern="[A-Za-z0-9]{6}" placeholder="6 chars e.g. Ram108" required />
+            <label data-i18n="password6">6-Digit Password</label>
+            <input type="password" id="loginPassword" maxlength="6" pattern="\d{6}" inputmode="numeric" placeholder="••••••" required />
           </div>
           <button type="submit" class="btn btn-gold btn-block" data-i18n="loginBtn">Enter Samata</button>
         </form>
@@ -739,8 +695,8 @@
             <input type="text" id="regUserId" placeholder="Choose unique User ID" required />
           </div>
           <div class="form-group">
-            <label data-i18n="password6">6-Character Password (Letters and/or Numbers)</label>
-            <input type="password" id="regPassword" minlength="6" maxlength="6" pattern="[A-Za-z0-9]{6}" placeholder="6 chars e.g. Ram108 / 108108 / Radhey" required />
+            <label data-i18n="password6">6-Digit Password (Numbers Only)</label>
+            <input type="password" id="regPassword" maxlength="6" pattern="\d{6}" inputmode="numeric" placeholder="6 digits e.g. 108108" required />
           </div>
           <div class="form-group">
             <label data-i18n="captchaLabel">Security Captcha</label>
@@ -752,66 +708,6 @@
           </div>
           <button type="submit" class="btn btn-gold btn-block" data-i18n="signupBtn">Create Account</button>
         </form>
-      </div>
-
-      <!-- AUTH ILLUSTRATIONS (2 of 10) -->
-      <div class="scene-grid">
-        <div class="scene-card">
-          <svg viewBox="0 0 320 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="320" height="170" rx="12" fill="#061224"/>
-            <circle cx="160" cy="80" r="64" fill="#112a4f" opacity="0.65"/>
-            <rect x="134" y="34" width="52" height="92" rx="10" fill="#091a34" stroke="#fbbf24" stroke-width="2.5"/>
-            <rect x="142" y="46" width="36" height="14" rx="4" fill="#1e3f6e"/>
-            <text x="160" y="56" text-anchor="middle" fill="#fbbf24" font-size="8" font-weight="800">SAMATA</text>
-            <circle cx="160" cy="84" r="14" fill="#34d399" fill-opacity="0.2" stroke="#34d399" stroke-width="2"/>
-            <path d="M153 84L158 89L168 79" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="145" y="108" width="30" height="6" rx="3" fill="#38bdf8"/>
-            <circle cx="72" cy="70" r="19" fill="#f5c6a5"/>
-            <path d="M55 64C58 48 86 48 89 64" fill="#1e293b"/>
-            <circle cx="66" cy="70" r="2" fill="#0f172a"/>
-            <circle cx="78" cy="70" r="2" fill="#0f172a"/>
-            <path d="M65 78Q72 85 79 78" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M44 136C44 106 100 106 100 136V152H44V136Z" fill="#0284c7"/>
-            <path d="M96 118L130 96" stroke="#f5c6a5" stroke-width="7" stroke-linecap="round"/>
-            <circle cx="248" cy="70" r="19" fill="#e6b08a"/>
-            <path d="M231 64C234 48 262 48 265 64" fill="#0f172a"/>
-            <circle cx="242" cy="70" r="2" fill="#0f172a"/>
-            <circle cx="254" cy="70" r="2" fill="#0f172a"/>
-            <path d="M241 78Q248 85 255 78" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M220 136C220 106 276 106 276 136V152H220V136Z" fill="#d97706"/>
-            <path d="M224 118L190 96" stroke="#e6b08a" stroke-width="7" stroke-linecap="round"/>
-            <text x="108" y="42" fill="#fbbf24" font-size="14">✦</text>
-            <text x="206" y="45" fill="#38bdf8" font-size="14">✦</text>
-          </svg>
-          <div class="scene-title">Happy Friends, Zero Confusion</div>
-          <div class="scene-caption">Everyone sees the exact split on Samata in seconds.</div>
-        </div>
-
-        <div class="scene-card">
-          <svg viewBox="0 0 320 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="320" height="170" rx="12" fill="#061224"/>
-            <circle cx="160" cy="86" r="58" fill="#0e2444"/>
-            <line x1="160" y1="36" x2="160" y2="128" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="112" y1="54" x2="208" y2="54" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
-            <rect x="136" y="126" width="48" height="8" rx="4" fill="#fbbf24"/>
-            <path d="M112 54L96 86H128L112 54Z" stroke="#38bdf8" stroke-width="1.8" fill="#38bdf8" fill-opacity="0.12"/>
-            <circle cx="112" cy="78" r="9" fill="#fbbf24"/>
-            <text x="112" y="81" text-anchor="middle" fill="#040810" font-size="9" font-weight="800">₹</text>
-            <path d="M208 54L192 86H224L208 54Z" stroke="#38bdf8" stroke-width="1.8" fill="#38bdf8" fill-opacity="0.12"/>
-            <circle cx="208" cy="78" r="9" fill="#fbbf24"/>
-            <text x="208" y="81" text-anchor="middle" fill="#040810" font-size="9" font-weight="800">₹</text>
-            <circle cx="52" cy="108" r="16" fill="#f5c6a5"/>
-            <circle cx="47" cy="106" r="1.8" fill="#0f172a"/><circle cx="57" cy="106" r="1.8" fill="#0f172a"/>
-            <path d="M46 113Q52 119 58 113" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="268" cy="108" r="16" fill="#e6b08a"/>
-            <circle cx="263" cy="106" r="1.8" fill="#0f172a"/><circle cx="273" cy="106" r="1.8" fill="#0f172a"/>
-            <path d="M262 113Q268 119 274 113" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-            <rect x="114" y="142" width="92" height="18" rx="9" fill="#34d399" fill-opacity="0.2" stroke="#34d399"/>
-            <text x="160" y="154" text-anchor="middle" fill="#34d399" font-size="9" font-weight="800">NO QUARRELS ✓</text>
-          </svg>
-          <div class="scene-title">No Quarrels Among Friends</div>
-          <div class="scene-caption">Transparent % and p/q ratios keep every friendship peaceful.</div>
-        </div>
       </div>
     </section>
 
@@ -897,53 +793,6 @@
           <div class="card-title"><span>💎 Billionaire Money Wisdom</span></div>
           <p id="dashQuote" style="font-size:0.9rem; font-style:italic; color:#e2e8f0;"></p>
         </div>
-
-        <!-- DASHBOARD ILLUSTRATIONS (4 of 10) -->
-        <div class="scene-grid">
-          <div class="scene-card">
-            <svg viewBox="0 0 320 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="320" height="170" rx="12" fill="#061224"/>
-              <rect x="65" y="20" width="190" height="32" rx="10" fill="#112645" stroke="#fbbf24" stroke-width="1.6"/>
-              <text x="160" y="40" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="800">TRIP CODE: A7&amp;b#9~c¢2</text>
-              <circle cx="80" cy="90" r="17" fill="#f5c6a5"/>
-              <circle cx="75" cy="89" r="1.8" fill="#0f172a"/><circle cx="85" cy="89" r="1.8" fill="#0f172a"/>
-              <path d="M74 95Q80 101 86 95" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-              <path d="M56 146C56 120 104 120 104 146V160H56V146Z" fill="#0284c7"/>
-              <circle cx="160" cy="82" r="20" fill="#e6b08a"/>
-              <circle cx="154" cy="81" r="2" fill="#0f172a"/><circle cx="166" cy="81" r="2" fill="#0f172a"/>
-              <path d="M153 88Q160 95 167 88" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M132 144C132 114 188 114 188 144V160H132V144Z" fill="#d97706"/>
-              <circle cx="240" cy="90" r="17" fill="#f5c6a5"/>
-              <circle cx="235" cy="89" r="1.8" fill="#0f172a"/><circle cx="245" cy="89" r="1.8" fill="#0f172a"/>
-              <path d="M234 95Q240 101 246 95" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-              <path d="M216 146C216 120 264 120 264 146V160H216V146Z" fill="#059669"/>
-              <path d="M98 84L138 78M182 78L222 84" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
-            </svg>
-            <div class="scene-title">One Code, Whole Squad Connected</div>
-            <div class="scene-caption">Share your secure 10-character code and start your trip budget together.</div>
-          </div>
-
-          <div class="scene-card">
-            <svg viewBox="0 0 320 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="320" height="170" rx="12" fill="#061224"/>
-              <circle cx="160" cy="85" r="56" fill="#0f2747"/>
-              <circle cx="104" cy="76" r="18" fill="#f5c6a5"/>
-              <circle cx="99" cy="75" r="1.8" fill="#0f172a"/><circle cx="109" cy="75" r="1.8" fill="#0f172a"/>
-              <path d="M98 82Q104 88 110 82" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-              <path d="M78 140C78 110 130 110 130 140V158H78V140Z" fill="#2563eb"/>
-              <circle cx="216" cy="76" r="18" fill="#e6b08a"/>
-              <circle cx="211" cy="75" r="1.8" fill="#0f172a"/><circle cx="221" cy="75" r="1.8" fill="#0f172a"/>
-              <path d="M210 82Q216 88 222 82" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-              <path d="M190 140C190 110 242 110 242 140V158H190V140Z" fill="#0d9488"/>
-              <path d="M126 116L156 80M194 116L164 80" stroke="#fbbf24" stroke-width="7" stroke-linecap="round"/>
-              <circle cx="160" cy="54" r="16" fill="#fbbf24" fill-opacity="0.2" stroke="#fbbf24" stroke-width="2"/>
-              <text x="160" y="59" text-anchor="middle" fill="#fbbf24" font-size="14">🤝</text>
-              <text x="160" y="28" text-anchor="middle" fill="#34d399" font-size="10" font-weight="800">PURE FRIENDSHIP • ZERO STRESS</text>
-            </svg>
-            <div class="scene-title">No Money Arguments Ever</div>
-            <div class="scene-caption">Enjoy your travels while Samata tracks every penny fairly.</div>
-          </div>
-        </div>
       </div>
 
       <!-- 2. GROUP VIEW -->
@@ -986,8 +835,7 @@
             <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
               <div style="font-size:0.8rem; color:var(--muted); margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
                 <span>Members & Split Shares:</span>
-                <!-- CREATOR-ONLY ADD MEMBER BUTTON -->
-                <button class="btn btn-outline btn-sm hidden" id="addMemberBtn" onclick="addMemberByIdPrompt()">+ Add Member ID</button>
+                <button class="btn btn-outline btn-sm" onclick="addMemberByIdPrompt()">+ Add Member ID</button>
               </div>
               <div id="agMembersList" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
             </div>
@@ -1036,66 +884,6 @@
             <div id="subpanel-due" class="hidden"></div>
           </div>
         </div>
-
-        <!-- GROUP ILLUSTRATIONS (6 of 10) -->
-        <div class="scene-grid">
-          <div class="scene-card">
-            <svg viewBox="0 0 320 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="320" height="170" rx="12" fill="#061224"/>
-              <rect x="115" y="16" width="90" height="44" rx="10" fill="#112645" stroke="#fbbf24" stroke-width="2"/>
-              <text x="160" y="34" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700">HOTEL BILL</text>
-              <text x="160" y="50" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="800">₹2,000</text>
-              <path d="M130 60L52 94M150 60L124 94M170 60L196 94M190 60L268 94" stroke="#38bdf8" stroke-width="2"/>
-              <g>
-                <circle cx="52" cy="112" r="15" fill="#f5c6a5"/>
-                <path d="M46 115Q52 121 58 115" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
-                <rect x="28" y="132" width="48" height="20" rx="6" fill="#0c1d36" stroke="#34d399"/>
-                <text x="52" y="145" text-anchor="middle" fill="#34d399" font-size="9" font-weight="800">₹500</text>
-              </g>
-              <g>
-                <circle cx="124" cy="112" r="15" fill="#e6b08a"/>
-                <path d="M118 115Q124 121 130 115" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
-                <rect x="100" y="132" width="48" height="20" rx="6" fill="#0c1d36" stroke="#34d399"/>
-                <text x="124" y="145" text-anchor="middle" fill="#34d399" font-size="9" font-weight="800">₹500</text>
-              </g>
-              <g>
-                <circle cx="196" cy="112" r="15" fill="#f5c6a5"/>
-                <path d="M190 115Q196 121 202 115" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
-                <rect x="172" y="132" width="48" height="20" rx="6" fill="#0c1d36" stroke="#34d399"/>
-                <text x="196" y="145" text-anchor="middle" fill="#34d399" font-size="9" font-weight="800">₹500</text>
-              </g>
-              <g>
-                <circle cx="268" cy="112" r="15" fill="#e6b08a"/>
-                <path d="M262 115Q268 121 274 115" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
-                <rect x="244" y="132" width="48" height="20" rx="6" fill="#0c1d36" stroke="#34d399"/>
-                <text x="268" y="145" text-anchor="middle" fill="#34d399" font-size="9" font-weight="800">₹500</text>
-              </g>
-            </svg>
-            <div class="scene-title">Instant 4-Way Fair Split</div>
-            <div class="scene-caption">One tap divides hotel, food, and travel bills cleanly among all friends.</div>
-          </div>
-
-          <div class="scene-card">
-            <svg viewBox="0 0 320 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="320" height="170" rx="12" fill="#061224"/>
-              <circle cx="80" cy="72" r="18" fill="#f5c6a5"/>
-              <circle cx="75" cy="71" r="1.8" fill="#0f172a"/><circle cx="85" cy="71" r="1.8" fill="#0f172a"/>
-              <path d="M74 78Q80 84 86 78" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-              <path d="M54 136C54 108 106 108 106 136V154H54V136Z" fill="#0284c7"/>
-              <circle cx="240" cy="72" r="18" fill="#e6b08a"/>
-              <circle cx="235" cy="71" r="1.8" fill="#0f172a"/><circle cx="245" cy="71" r="1.8" fill="#0f172a"/>
-              <path d="M234 78Q240 84 246 78" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-              <path d="M214 136C214 108 266 108 266 136V154H214V136Z" fill="#059669"/>
-              <rect x="118" y="48" width="84" height="58" rx="12" fill="#0f2544" stroke="#34d399" stroke-width="2"/>
-              <circle cx="160" cy="70" r="13" fill="#34d399"/>
-              <path d="M154 70L158 74L167 65" stroke="#040810" stroke-width="2.5" stroke-linecap="round"/>
-              <text x="160" y="96" text-anchor="middle" fill="#34d399" font-size="10" font-weight="800">SETTLED!</text>
-              <path d="M104 114L142 114M178 114L216 114" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="4 3"/>
-            </svg>
-            <div class="scene-title">Clear Dues With a Smile</div>
-            <div class="scene-caption">Real-time Assets, Liabilities, and instant settlements build trust.</div>
-          </div>
-        </div>
       </div>
 
       <!-- 3. P-EX (PERSONAL EXPENSES) VIEW -->
@@ -1105,18 +893,15 @@
           <div class="grid-2">
             <div class="form-group">
               <label>Trip / Purpose Name</label>
-              <input type="text" id="pexTripName" placeholder="Enter your trip or purpose" />
+              <input type="text" id="pexTripName" placeholder="Enter your trip or purpose" oninput="savePexMeta()" />
             </div>
             <div class="form-group">
               <label>Standard Budget Amount</label>
-              <input type="number" id="pexBudgetInput" min="1" placeholder="Enter standard budget" />
+              <input type="number" id="pexBudgetInput" min="1" placeholder="Enter standard budget" oninput="savePexMeta()" />
             </div>
           </div>
 
-          <!-- SET BUTTON -->
-          <button type="button" class="btn btn-gold btn-block" onclick="handleSetPex()" style="margin-bottom:10px;">Set</button>
-
-          <div id="pexSummaryBox" class="hidden" style="background:#071224; border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:6px;">
+          <div style="background:#071224; border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:6px;">
             <div style="display:flex; justify-content:space-between; font-size:0.85rem;">
               <span>Trip: <strong id="pexTripDisplay" style="color:var(--gold)">Not set</strong></span>
               <span id="pexSummaryNumbers"></span>
@@ -1127,7 +912,7 @@
           </div>
         </div>
 
-        <div class="card hidden" id="pexAddCard">
+        <div class="card">
           <div class="card-title"><span>➕ Add Personal Expense</span></div>
           <div class="grid-2">
             <div class="form-group">
@@ -1139,56 +924,12 @@
               <input type="number" id="pexAmount" min="1" step="0.01" placeholder="e.g. 50" />
             </div>
           </div>
-          <button class="btn btn-gold btn-block" onclick="handleAddPex()">Gone</button>
+          <button class="btn btn-gold btn-block" onclick="handleAddPex()">Record Personal Expense</button>
         </div>
 
-        <div class="card hidden" id="pexHistoryCard">
+        <div class="card">
           <div class="card-title"><span>🧾 Personal Expense History</span></div>
           <div id="pexListContainer"></div>
-        </div>
-
-        <!-- P-EX ILLUSTRATIONS (8 of 10) -->
-        <div class="scene-grid">
-          <div class="scene-card">
-            <svg viewBox="0 0 320 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="320" height="170" rx="12" fill="#061224"/>
-              <circle cx="88" cy="64" r="19" fill="#f5c6a5"/>
-              <path d="M70 58C74 42 102 42 106 58" fill="#1e293b"/>
-              <circle cx="82" cy="63" r="2" fill="#0f172a"/><circle cx="94" cy="63" r="2" fill="#0f172a"/>
-              <path d="M81 71Q88 78 95 71" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M58 134C58 102 118 102 118 134V156H58V134Z" fill="#0d9488"/>
-              <rect x="142" y="28" width="144" height="114" rx="12" fill="#0e2240" stroke="#38bdf8" stroke-width="1.8"/>
-              <text x="214" y="48" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="800">COST CUTTING ✂️</text>
-              <rect x="160" y="64" width="22" height="58" rx="4" fill="#fb7185" opacity="0.65"/>
-              <rect x="196" y="82" width="22" height="40" rx="4" fill="#fbbf24"/>
-              <rect x="232" y="96" width="22" height="26" rx="4" fill="#34d399"/>
-              <path d="M166 56L244 86" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M236 88L246 87L242 78" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
-            </svg>
-            <div class="scene-title">Spot & Cut Extra Costs</div>
-            <div class="scene-caption">Reviewing P-Ex daily helps trim waste and boost personal savings.</div>
-          </div>
-
-          <div class="scene-card">
-            <svg viewBox="0 0 320 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="320" height="170" rx="12" fill="#061224"/>
-              <rect x="196" y="48" width="76" height="88" rx="18" fill="#112645" stroke="#fbbf24" stroke-width="2.2"/>
-              <rect x="210" y="38" width="48" height="12" rx="4" fill="#fbbf24"/>
-              <circle cx="222" cy="112" r="10" fill="#fbbf24"/><circle cx="244" cy="114" r="10" fill="#fbbf24"/>
-              <circle cx="234" cy="94" r="10" fill="#34d399"/>
-              <text x="234" y="98" text-anchor="middle" fill="#040810" font-size="10" font-weight="900">₹</text>
-              <text x="234" y="74" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="800">SAVED!</text>
-              <circle cx="94" cy="68" r="19" fill="#e6b08a"/>
-              <circle cx="88" cy="67" r="2" fill="#0f172a"/><circle cx="100" cy="67" r="2" fill="#0f172a"/>
-              <path d="M87 74Q94 81 101 74" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M64 136C64 104 124 104 124 136V156H64V136Z" fill="#2563eb"/>
-              <rect x="128" y="84" width="38" height="58" rx="7" fill="#091a34" stroke="#34d399" stroke-width="2"/>
-              <text x="147" y="106" text-anchor="middle" fill="#fbbf24" font-size="8" font-weight="800">P-EX</text>
-              <text x="147" y="122" text-anchor="middle" fill="#34d399" font-size="11" font-weight="800">-₹50</text>
-            </svg>
-            <div class="scene-title">Mindful Daily Spending</div>
-            <div class="scene-caption">Log small expenses in one tap and watch your budget stay healthy.</div>
-          </div>
         </div>
       </div>
 
@@ -1210,52 +951,6 @@
             <div class="card-title"><span>🪷 P-Ex Budget Pie Chart</span></div>
             <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Personal Spending vs. Standard Budget</p>
             <div id="pexPieContainer" style="text-align:center; padding:10px 0;"></div>
-          </div>
-        </div>
-
-        <!-- PIE CHART ILLUSTRATIONS (10 of 10) -->
-        <div class="scene-grid">
-          <div class="scene-card">
-            <svg viewBox="0 0 320 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="320" height="170" rx="12" fill="#061224"/>
-              <circle cx="218" cy="84" r="46" fill="#0e2444" stroke="#1e3f6e" stroke-width="2"/>
-              <path d="M218 84L218 38A46 46 0 0 1 262 98Z" fill="#fbbf24"/>
-              <path d="M218 84L262 98A46 46 0 0 1 180 110Z" fill="#38bdf8"/>
-              <path d="M218 84L180 110A46 46 0 0 1 218 38Z" fill="#34d399"/>
-              <circle cx="218" cy="84" r="20" fill="#061224"/>
-              <text x="218" y="88" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="800">SAVED</text>
-              <circle cx="88" cy="68" r="20" fill="#f5c6a5"/>
-              <path d="M69 61C74 44 102 44 107 61" fill="#0f172a"/>
-              <circle cx="82" cy="67" r="2" fill="#0f172a"/><circle cx="94" cy="67" r="2" fill="#0f172a"/>
-              <path d="M80 75Q88 83 96 75" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M58 136C58 104 118 104 118 136V156H58V136Z" fill="#d97706"/>
-              <path d="M114 114L154 90" stroke="#f5c6a5" stroke-width="7" stroke-linecap="round"/>
-              <text x="150" y="76" fill="#34d399" font-size="14">👍✨</text>
-            </svg>
-            <div class="scene-title">Happy Insights From Pie Charts</div>
-            <div class="scene-caption">Visualize your group & personal spending at a glance.</div>
-          </div>
-
-          <div class="scene-card">
-            <svg viewBox="0 0 320 170" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="320" height="170" rx="12" fill="#061224"/>
-              <text x="48" y="42" fill="#fbbf24" font-size="14">✦</text>
-              <text x="262" y="46" fill="#38bdf8" font-size="14">✦</text>
-              <text x="160" y="28" text-anchor="middle" fill="#34d399" font-size="10" font-weight="800">UNDER BUDGET GOAL REACHED!</text>
-              <rect x="116" y="96" width="88" height="52" rx="8" fill="#0f2544" stroke="#fbbf24" stroke-width="2"/>
-              <circle cx="160" cy="122" r="14" stroke="#34d399" stroke-width="4" stroke-dasharray="60 30"/>
-              <text x="160" y="125" text-anchor="middle" fill="#f1f5f9" font-size="8" font-weight="800">68%</text>
-              <circle cx="74" cy="76" r="17" fill="#e6b08a"/>
-              <path d="M68 80Q74 87 80 80" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-              <path d="M52 136C52 110 96 110 96 136V154H52V136Z" fill="#0284c7"/>
-              <path d="M56 112L40 82" stroke="#e6b08a" stroke-width="6" stroke-linecap="round"/>
-              <circle cx="246" cy="76" r="17" fill="#f5c6a5"/>
-              <path d="M240 80Q246 87 252 80" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-              <path d="M224 136C224 110 268 110 268 136V154H224V136Z" fill="#059669"/>
-              <path d="M264 112L280 82" stroke="#f5c6a5" stroke-width="6" stroke-linecap="round"/>
-            </svg>
-            <div class="scene-title">Celebrate Smart Budgeting</div>
-            <div class="scene-caption">Using Samata keeps trips joyful, balanced, and under budget.</div>
           </div>
         </div>
 
@@ -1356,14 +1051,14 @@
 
   <script>
     /*****************************************************************
-     * FIREBASE REALTIME DATABASE CONFIG (SINGAPORE REGION)
+     * OPTIONAL FIREBASE REALTIME DATABASE CONFIG (SINGAPORE REGION)
+     * Paste your apiKey and databaseURL below to mirror data to cloud.
+     * LocalStorage works automatically with zero setup.
      *****************************************************************/
     const FIREBASE_CONFIG = {
-      apiKey: "AIzaSyBByqME992yeClzw3ipBdzb2xUYQuHJwGk",
-      databaseURL: "https://samata-0-default-rtdb.asia-southeast1.firebasedatabase.app"
+      apiKey: "",
+      databaseURL: ""
     };
-
-    let firebaseDbRef = null;
 
     /* 1. BILLIONAIRE QUOTES ON SPENDING MONEY */
     const QUOTES = [
@@ -1433,10 +1128,8 @@
       ja: { tagline: "公平な割り勘アプリ", login: "ログイン", signup: "新規登録", menuDashboard: "ホーム", menuGroup: "グループ", menuPex: "個人支出", menuChart: "円グラフ", menuLogout: "ログアウト", joinGroupTitle: "🔑 グループ参加", createGroupTitle: "✨ グループ作成", createBtn: "Create Group" }
     };
 
-    /* 4. STORAGE STATE & FIREBASE REAL-TIME SYNC */
+    /* 4. STORAGE STATE */
     const STORAGE_KEY = "samata_db_v1";
-    const LOCAL_PREFS_KEY = "samata_local_prefs_v1";
-    let localPrefs = loadLocalPrefs();
     let db = loadDB();
     let currentUser = null;
     let activeGroupId = null;
@@ -1445,124 +1138,37 @@
     let currentPayType = "self";
     let currentSubTab = "payment";
 
-    function loadLocalPrefs() {
-      try {
-        const p = JSON.parse(localStorage.getItem(LOCAL_PREFS_KEY) || "{}");
-        return { lang: p.lang || "en", curr: p.curr || "INR" };
-      } catch (e) {
-        return { lang: "en", curr: "INR" };
-      }
-    }
-
-    function saveLocalPrefs() {
-      localStorage.setItem(LOCAL_PREFS_KEY, JSON.stringify(localPrefs));
-    }
-
-    function toArray(val) {
-      if (Array.isArray(val)) return val.filter(Boolean);
-      if (val && typeof val === "object") return Object.values(val).filter(Boolean);
-      return [];
-    }
-
-    function normalizeDB(raw) {
-      const base = raw && typeof raw === "object" ? raw : {};
-      const groups = toArray(base.groups).map(g => ({
-        ...g,
-        notificationsMuted: Boolean(g.notificationsMuted),
-        members: toArray(g.members),
-        expenses: toArray(g.expenses).map(e => ({ ...e, shares: e.shares || {} })),
-        settlements: toArray(g.settlements)
-      }));
-
-      const rawPex = base.pex && typeof base.pex === "object" ? base.pex : {};
-      const pex = {};
-      Object.keys(rawPex).forEach(uid => {
-        const entry = rawPex[uid] || {};
-        pex[uid] = {
-          tripName: entry.tripName || "",
-          budget: entry.budget || "",
-          isSet: Boolean(entry.isSet),
-          items: toArray(entry.items)
-        };
-      });
-
-      return {
-        users: toArray(base.users),
-        groups,
-        pex,
-        notifications: toArray(base.notifications),
-        settings: { lang: localPrefs.lang, curr: localPrefs.curr }
-      };
-    }
-
     function loadDB() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         try {
-          return normalizeDB(JSON.parse(raw));
+          const parsed = JSON.parse(raw);
+          if (!parsed.notifications) parsed.notifications = [];
+          return parsed;
         } catch (e) {}
       }
-      return normalizeDB({});
+      return {
+        users: [],
+        groups: [],
+        pex: {}, // userId -> { tripName, budget, items: [] }
+        notifications: [],
+        settings: { lang: "en", curr: "INR" }
+      };
     }
 
     function saveDB() {
-      db.settings = { lang: localPrefs.lang, curr: localPrefs.curr };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-      if (firebaseDbRef) {
-        firebaseDbRef.set(db).catch(err => console.warn("Firebase save warning:", err.message));
-      }
-    }
-
-    function initFirebase() {
-      if (!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.databaseURL || typeof firebase === "undefined") {
-        return;
-      }
-      try {
-        if (!firebase.apps.length) {
-          firebase.initializeApp(FIREBASE_CONFIG);
-        }
-        // Attempt silent anonymous auth in case RTDB rules require auth != null
-        if (firebase.auth) {
-          firebase.auth().signInAnonymously().catch(() => {});
-        }
-        firebaseDbRef = firebase.database().ref("samata");
-        firebaseDbRef.on("value", snapshot => {
-          const cloudVal = snapshot.val();
-          if (cloudVal) {
-            db = normalizeDB(cloudVal);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-            // Keep active session in sync with cloud user record
-            const savedSessionId = sessionStorage.getItem("samata_session_user");
-            if (savedSessionId) {
-              const found = db.users.find(u => u.userId === savedSessionId);
-              if (found && !currentUser) {
-                loginSuccess(found);
-                return;
-              } else if (found) {
-                currentUser = found;
-              }
-            }
-            if (currentUser) {
-              const myNotifs = db.notifications.filter(n => n.userId === currentUser.userId);
-              if (myNotifs.length > 0) {
-                document.getElementById("latestNotifText").textContent = "🔔 " + myNotifs[0].text;
-              }
-              refreshAllViews();
-            }
-          } else if (db.users.length > 0 || db.groups.length > 0) {
-            // Seed empty cloud node with existing local data
-            firebaseDbRef.set(db).catch(() => {});
-          }
-        }, err => {
-          console.warn("Firebase live listener warning:", err.message);
-        });
-      } catch (e) {
-        console.warn("Firebase initialization skipped:", e.message);
+      if (FIREBASE_CONFIG.databaseURL) {
+        fetch(`${FIREBASE_CONFIG.databaseURL.replace(/\/$/, "")}/samata.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(db)
+        }).catch(() => {});
       }
     }
 
     function fmtMoney(amount) {
-      const curr = CURRENCIES.find(c => c.code === localPrefs.curr) || CURRENCIES[0];
+      const curr = CURRENCIES.find(c => c.code === db.settings.curr) || CURRENCIES[0];
       return `${curr.symbol}${Number(amount || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
     }
 
@@ -1575,10 +1181,10 @@
         opt.textContent = l.label;
         langSel.appendChild(opt);
       });
-      langSel.value = localPrefs.lang || "en";
+      langSel.value = db.settings.lang || "en";
       langSel.onchange = () => {
-        localPrefs.lang = langSel.value;
-        saveLocalPrefs();
+        db.settings.lang = langSel.value;
+        saveDB();
         applyTranslations();
       };
 
@@ -1589,10 +1195,10 @@
         opt.textContent = `${c.symbol} ${c.code}`;
         currSel.appendChild(opt);
       });
-      currSel.value = localPrefs.curr || "INR";
+      currSel.value = db.settings.curr || "INR";
       currSel.onchange = () => {
-        localPrefs.curr = currSel.value;
-        saveLocalPrefs();
+        db.settings.curr = currSel.value;
+        saveDB();
         if (currentUser) refreshAllViews();
       };
 
@@ -1605,12 +1211,10 @@
         const found = db.users.find(u => u.userId === savedSessionId);
         if (found) loginSuccess(found);
       }
-
-      initFirebase();
     }
 
     function applyTranslations() {
-      const dict = I18N[localPrefs.lang] || I18N.en;
+      const dict = I18N[db.settings.lang] || I18N.en;
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
@@ -1651,7 +1255,7 @@
       document.getElementById("captchaDisplay").textContent = code;
     }
 
-    /* 7. AUTHENTICATION (6-CHAR LETTERS &/OR NUMBERS PASSWORD) & LOGOUT CONFIRMATION */
+    /* 7. AUTHENTICATION & LOGOUT CONFIRMATION */
     function switchAuthTab(tab) {
       document.getElementById("tabLogin").classList.toggle("active", tab === "login");
       document.getElementById("tabSignup").classList.toggle("active", tab === "signup");
@@ -1667,8 +1271,8 @@
       const password = document.getElementById("regPassword").value.trim();
       const captchaInput = document.getElementById("regCaptchaInput").value.trim().toUpperCase();
 
-      if (!/^[A-Za-z0-9]{6}$/.test(password)) {
-        alert("Password must be exactly 6 characters using letters and/or numbers.");
+      if (!/^\d{6}$/.test(password)) {
+        alert("Password must be exactly 6 numeric digits.");
         return;
       }
       if (captchaInput !== currentCaptcha) {
@@ -1691,13 +1295,9 @@
       e.preventDefault();
       const userId = document.getElementById("loginUserId").value.trim().toLowerCase();
       const password = document.getElementById("loginPassword").value.trim();
-      if (!/^[A-Za-z0-9]{6}$/.test(password)) {
-        alert("Password must be 6 characters (letters and/or numbers).");
-        return;
-      }
       const user = db.users.find(u => u.userId === userId && u.password === password);
       if (!user) {
-        alert("Invalid User ID or 6-character password.");
+        alert("Invalid User ID or 6-digit password.");
         return;
       }
       loginSuccess(user);
@@ -1832,6 +1432,7 @@
           pick(all),
           pick(all)
         ];
+        // Shuffle characters
         for (let i = chars.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [chars[i], chars[j]] = [chars[j], chars[i]];
@@ -1946,17 +1547,13 @@
 
       document.getElementById("joinCodeInput").value = "";
       activeGroupId = target.id;
-      notifyUser(`${currentUser.name} joined "${target.name}"! Shares automatically balanced.`, target);
+      notifyUser(`Joined "${target.name}"! Shares automatically balanced.`, target);
       switchMenu("group");
     }
 
-    /* STRICTLY CREATOR-ONLY MEMBER ADDITION */
     function addMemberByIdPrompt() {
       const group = db.groups.find(g => g.id === activeGroupId);
-      if (!group || group.creatorId !== currentUser.userId) {
-        alert("Only the group creator can edit this group.");
-        return;
-      }
+      if (!group) return;
       const uid = prompt("Enter registered User ID of the person to add:");
       if (!uid) return;
       const cleanId = uid.trim().toLowerCase();
@@ -1975,26 +1572,19 @@
     function notifyUser(msg, group = null) {
       if (group && group.notificationsMuted) return;
       document.getElementById("latestNotifText").textContent = "🔔 " + msg;
-      if (!currentUser) return;
-      if (!db.notifications) db.notifications = [];
-      const recipients = group
-        ? group.members.map(m => m.userId)
-        : [currentUser.userId];
-      const nowStr = new Date().toLocaleString();
-      recipients.forEach((uid, idx) => {
+      if (currentUser) {
+        if (!db.notifications) db.notifications = [];
         db.notifications.unshift({
-          id: `ntf_${Date.now()}_${idx}`,
-          userId: uid,
+          id: "ntf_" + Date.now(),
+          userId: currentUser.userId,
           text: msg,
-          time: nowStr,
+          time: new Date().toLocaleString(),
           read: false
         });
-      });
-      if (db.notifications.length > 150) {
-        db.notifications = db.notifications.slice(0, 150);
+        if (db.notifications.length > 50) db.notifications.pop();
+        saveDB();
+        updateBellBadge();
       }
-      saveDB();
-      updateBellBadge();
     }
 
     /* 10. GROUP WORKSPACE, EXPENSE SPLITTING & 3 SUB-TABS */
@@ -2040,6 +1630,7 @@
       }
       ws.classList.remove("hidden");
 
+      // Ensure notifications default to ON unless explicitly muted
       if (typeof group.notificationsMuted !== "boolean") {
         group.notificationsMuted = false;
       }
@@ -2058,10 +1649,9 @@
         notifBadge.className = "badge badge-green";
       }
 
-      // STRICT CREATOR-ONLY CONTROLS (3 dots + Add Member ID)
+      // Creator-only 3 dots
       const isCreator = group.creatorId === currentUser.userId;
       document.getElementById("creatorDotsWrapper").classList.toggle("hidden", !isCreator);
-      document.getElementById("addMemberBtn").classList.toggle("hidden", !isCreator);
       if (isCreator) {
         document.getElementById("notifToggleBtn").textContent = group.notificationsMuted ? "🔔 Notification On" : "🔕 Notification Off";
       }
@@ -2072,15 +1662,11 @@
         return `<span class="badge badge-cyan">${escapeHtml(m.name)} (${shareLabel})</span>`;
       }).join("");
 
-      // Populate "Someone Paid" dropdown while preserving current pick
+      // Populate "Someone Paid" dropdown
       const someoneSel = document.getElementById("someonePaidSelect");
-      const prevSelected = someoneSel.value;
       someoneSel.innerHTML = group.members.map(m =>
         `<option value="${m.userId}">${escapeHtml(m.name)} (@${m.userId})</option>`
       ).join("");
-      if (prevSelected && group.members.some(m => m.userId === prevSelected)) {
-        someoneSel.value = prevSelected;
-      }
 
       renderGroupExpenses(group);
       renderGroupSubPanels(group);
@@ -2154,9 +1740,8 @@
       document.getElementById("grpExpDesc").value = "";
       document.getElementById("grpExpAmount").value = "";
 
-      const payer = group.members.find(m => m.userId === paidBy);
-      const payerName = payer ? payer.name : paidBy;
-      notifyUser(`${group.name}: ${payerName} added "${desc}" (${fmtMoney(amount)})`, group);
+      const myShare = shares[currentUser.userId] || 0;
+      notifyUser(`${group.name}: "${desc}" (${fmtMoney(amount)}) split! Your share: ${fmtMoney(myShare)}`, group);
       renderActiveGroup();
     }
 
@@ -2171,7 +1756,7 @@
         const payer = group.members.find(m => m.userId === exp.paidBy);
         const payerName = payer ? payer.name : exp.paidBy;
         const icon = exp.type === "self" ? "🪷" : "🌹";
-        const splitSummary = group.members.map(m => `${escapeHtml(m.name)}: ${fmtMoney((exp.shares && exp.shares[m.userId]) || 0)}`).join(" | ");
+        const splitSummary = group.members.map(m => `${escapeHtml(m.name)}: ${fmtMoney(exp.shares[m.userId] || 0)}`).join(" | ");
         return `
           <div class="tx-row">
             <div class="tx-main">
@@ -2194,7 +1779,7 @@
     }
 
     function renderGroupSubPanels(group) {
-      // 1. PAYMENT
+      // 1. PAYMENT: How much payment has been done by each member
       const paidTotals = {};
       group.members.forEach(m => paidTotals[m.userId] = 0);
       group.expenses.forEach(exp => {
@@ -2211,7 +1796,7 @@
         </div>
       `).join("");
 
-      // 2. RECEIPT
+      // 2. RECEIPT: How much money has been received from each of the other members
       const receivedFrom = {};
       group.members.forEach(m => {
         if (m.userId !== currentUser.userId) receivedFrom[m.userId] = 0;
@@ -2238,7 +1823,7 @@
       // 3. DUE & SETTLEMENT: Real-Time 4-Box Summary (Expenses, Liability, Asset, Income) + Member Settlements
       let totalMyExpenses = 0;
       group.expenses.forEach(exp => {
-        totalMyExpenses += ((exp.shares && exp.shares[currentUser.userId]) || 0);
+        totalMyExpenses += (exp.shares[currentUser.userId] || 0);
       });
 
       let totalAsset = 0;
@@ -2255,9 +1840,9 @@
           let net = 0;
           group.expenses.forEach(exp => {
             if (exp.paidBy === currentUser.userId) {
-              net += ((exp.shares && exp.shares[m.userId]) || 0);
+              net += (exp.shares[m.userId] || 0);
             } else if (exp.paidBy === m.userId) {
-              net -= ((exp.shares && exp.shares[currentUser.userId]) || 0);
+              net -= (exp.shares[currentUser.userId] || 0);
             }
           });
           group.settlements.forEach(s => {
@@ -2359,20 +1944,15 @@
       renderActiveGroup();
     }
 
-    /* 11. CREATOR-ONLY THREE-DOTS OPTIONS */
+    /* 11. CREATOR THREE-DOTS OPTIONS */
     function toggleCreatorMenu() {
-      const group = db.groups.find(g => g.id === activeGroupId);
-      if (!group || group.creatorId !== currentUser.userId) return;
       document.getElementById("creatorDropdown").classList.toggle("hidden");
     }
 
     function openRatioModal() {
       document.getElementById("creatorDropdown").classList.add("hidden");
       const group = db.groups.find(g => g.id === activeGroupId);
-      if (!group || group.creatorId !== currentUser.userId) {
-        alert("Only the group creator can change percentages or p/q ratios.");
-        return;
-      }
+      if (!group || group.creatorId !== currentUser.userId) return;
       document.getElementById("editSplitModeSelect").value = group.splitMode;
       renderRatioEditorInputs();
       document.getElementById("ratioModal").classList.remove("hidden");
@@ -2384,7 +1964,7 @@
 
     function renderRatioEditorInputs() {
       const group = db.groups.find(g => g.id === activeGroupId);
-      if (!group || group.creatorId !== currentUser.userId) return;
+      if (!group) return;
       const mode = document.getElementById("editSplitModeSelect").value;
       const container = document.getElementById("ratioInputsContainer");
 
@@ -2410,10 +1990,7 @@
 
     function saveRatioChanges() {
       const group = db.groups.find(g => g.id === activeGroupId);
-      if (!group || group.creatorId !== currentUser.userId) {
-        alert("Only the group creator can save split changes.");
-        return;
-      }
+      if (!group) return;
       const mode = document.getElementById("editSplitModeSelect").value;
 
       if (mode === "percentage") {
@@ -2462,10 +2039,7 @@
     function deleteActiveGroup() {
       document.getElementById("creatorDropdown").classList.add("hidden");
       const group = db.groups.find(g => g.id === activeGroupId);
-      if (!group || group.creatorId !== currentUser.userId) {
-        alert("Only the group creator can delete this group.");
-        return;
-      }
+      if (!group || group.creatorId !== currentUser.userId) return;
       if (!confirm(`Delete group "${group.name}" permanently?`)) return;
       db.groups = db.groups.filter(g => g.id !== group.id);
       activeGroupId = null;
@@ -2473,39 +2047,37 @@
       refreshAllViews();
     }
 
-    /* 12. P-EX (PERSONAL EXPENSES — USER ENTERS PURPOSE & BUDGET AND CLICKS "SET") */
+    /* 12. P-EX (PERSONAL EXPENSES — BLANK BY DEFAULT UNTIL USER ENTERS PURPOSE & BUDGET) */
     function getUserPex() {
       if (!db.pex[currentUser.userId]) {
-        db.pex[currentUser.userId] = { tripName: "", budget: "", isSet: false, items: [] };
+        db.pex[currentUser.userId] = { tripName: "", budget: "", items: [] };
       }
       return db.pex[currentUser.userId];
     }
 
-    function handleSetPex() {
+    function savePexMeta() {
+      const pex = getUserPex();
+      const tName = document.getElementById("pexTripName").value.trim();
+      const rawBudget = document.getElementById("pexBudgetInput").value.trim();
+      const bAmt = parseFloat(rawBudget);
+      pex.tripName = tName;
+      pex.budget = (!isNaN(bAmt) && bAmt > 0) ? bAmt : "";
+      saveDB();
+      updatePexSummaryUI(pex);
+    }
+
+    function handleAddPex() {
       const pex = getUserPex();
       const tName = document.getElementById("pexTripName").value.trim();
       const bAmt = parseFloat(document.getElementById("pexBudgetInput").value);
 
       if (!tName || isNaN(bAmt) || bAmt <= 0) {
-        alert("Please enter both your Trip / Purpose Name and a valid Standard Budget Amount, then tap Set.");
+        alert("Please enter your Trip / Purpose Name and Standard Budget Amount first before adding personal expenses.");
         return;
       }
 
       pex.tripName = tName;
       pex.budget = bAmt;
-      pex.isSet = true;
-      saveDB();
-      notifyUser(`P-Ex budget set for "${tName}" (${fmtMoney(bAmt)}).`);
-      renderPexView();
-      renderCharts();
-    }
-
-    function handleAddPex() {
-      const pex = getUserPex();
-      if (!pex.isSet || !pex.tripName || !(parseFloat(pex.budget) > 0)) {
-        alert("Please enter Purpose and Standard Budget and tap Set first.");
-        return;
-      }
 
       const desc = document.getElementById("pexDesc").value.trim();
       const amount = parseFloat(document.getElementById("pexAmount").value);
@@ -2523,7 +2095,6 @@
       document.getElementById("pexDesc").value = "";
       document.getElementById("pexAmount").value = "";
       renderPexView();
-      renderCharts();
     }
 
     function deletePexItem(id) {
@@ -2531,7 +2102,6 @@
       pex.items = pex.items.filter(i => i.id !== id);
       saveDB();
       renderPexView();
-      renderCharts();
     }
 
     function updatePexSummaryUI(pex) {
@@ -2547,18 +2117,8 @@
 
     function renderPexView() {
       const pex = getUserPex();
-      const tripInput = document.getElementById("pexTripName");
-      const budgetInput = document.getElementById("pexBudgetInput");
-      if (document.activeElement !== tripInput) tripInput.value = pex.tripName || "";
-      if (document.activeElement !== budgetInput) budgetInput.value = pex.budget || "";
-
-      const isConfigured = Boolean(pex.isSet && pex.tripName && parseFloat(pex.budget) > 0);
-      document.getElementById("pexSummaryBox").classList.toggle("hidden", !isConfigured);
-      document.getElementById("pexAddCard").classList.toggle("hidden", !isConfigured);
-      document.getElementById("pexHistoryCard").classList.toggle("hidden", !isConfigured);
-
-      if (!isConfigured) return;
-
+      document.getElementById("pexTripName").value = pex.tripName || "";
+      document.getElementById("pexBudgetInput").value = pex.budget || "";
       updatePexSummaryUI(pex);
 
       const list = document.getElementById("pexListContainer");
@@ -2584,13 +2144,9 @@
     /* 13. SVG PIE CHARTS */
     function populateChartGroupDropdown() {
       const sel = document.getElementById("chartGroupSelect");
-      const prevVal = sel.value || "ALL";
       const groups = getUserGroups();
       sel.innerHTML = `<option value="ALL">All Groups Combined</option>` +
         groups.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join("");
-      if (prevVal === "ALL" || groups.some(g => g.id === prevVal)) {
-        sel.value = prevVal;
-      }
     }
 
     function buildPieSvg(spent, budget, label) {
@@ -2648,7 +2204,7 @@
       const pex = getUserPex();
       const pexBudget = parseFloat(pex.budget) || 0;
       const pexSpent = pex.items.reduce((s, i) => s + i.amount, 0);
-      document.getElementById("pexPieContainer").innerHTML = (!pex.isSet || !pex.tripName || pexBudget <= 0)
+      document.getElementById("pexPieContainer").innerHTML = (!pex.tripName || pexBudget <= 0)
         ? `<p style="color:var(--muted); font-size:0.84rem;">Set your Purpose and Standard Budget in P-Ex to view the chart.</p>`
         : buildPieSvg(pexSpent, pexBudget, pex.tripName);
     }
@@ -2691,10 +2247,7 @@
     function wipeAllData() {
       if (!confirm("Erase all stored Samata users, groups, and expenses?")) return;
       localStorage.removeItem(STORAGE_KEY);
-      db = normalizeDB({});
-      if (firebaseDbRef) {
-        firebaseDbRef.remove().catch(() => {});
-      }
+      db = loadDB();
       closeDataPortal();
       confirmLogout();
     }
